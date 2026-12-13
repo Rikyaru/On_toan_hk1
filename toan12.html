@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toán 12 – Tập 1 (Kết nối tri thức) · Học tập tương tác</title>
+<style>
+:root{--bg:#05080e;--bg2:#08101c;--panel:#0c1626;--panel2:#11203a;--line:#1b2d4a;--ink:#e8f0fb;--muted:#93a6c3;--blue:#1e88ff;--blue2:#5cb3ff;--cyan:#26d0f0;--ok:#22c55e;--bad:#f43f5e;--warn:#fbbf24;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;line-height:1.6}
+i{font-family:"Times New Roman",Cambria,serif;font-size:1.08em}
+header.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 18px;background:linear-gradient(90deg,#0a2f6b,#071427 55%,#05080e);border-bottom:1px solid var(--line);height:60px}
+.logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#1e88ff,#0a3d91);display:grid;place-items:center;font-weight:800;font-size:1.05rem;box-shadow:0 0 18px rgba(30,136,255,.45)}
+header h1{font-size:1.05rem;line-height:1.2}header small{color:var(--muted);font-size:.8rem}
+#menuBtn{display:none;margin-left:auto}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr)}
+nav.side{background:var(--bg2);border-right:1px solid var(--line);padding:12px;overflow:auto;position:sticky;top:60px;height:calc(100vh - 60px)}
+.navbtn{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:7px 10px;border-radius:10px;cursor:pointer;font:inherit;font-size:.9rem;line-height:1.35}
+.navbtn:hover{background:var(--panel2)}.navbtn.on{background:var(--blue);color:#fff}
+.navbtn.exam{margin-top:10px;background:linear-gradient(90deg,#0e3f8a,#0c1626);border:1px solid #1e5bb8;font-weight:700}
+.navbtn.exam.on{background:var(--blue)}
+.chap{margin:14px 6px 4px;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--blue2);font-weight:700}
+main{padding:22px clamp(12px,3vw,30px) 60px;min-width:0;max-width:1280px}
+h2.lt{font-size:1.45rem;margin:4px 0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{background:var(--blue);color:#fff;border-radius:9px;padding:2px 10px;font-size:.9rem}
+.crumb{color:var(--muted);font-size:.85rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tabs button{background:none;border:0;color:var(--muted);font:inherit;font-weight:600;padding:9px 14px;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button.on{color:#fff;border-bottom-color:var(--blue)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px;min-width:0}
+.sum h3{color:var(--blue2);margin:16px 0 6px;font-size:1.08rem}
+.sum ul,.sum ol,.sol ul{margin:6px 0 6px 22px}
+.box{border:1px solid #1e5bb8;border-left:4px solid var(--blue);background:rgba(30,136,255,.08);border-radius:10px;padding:10px 14px;margin:8px 0;line-height:1.9}
+.note{color:var(--muted);font-size:.88rem}
+.tbl{border-collapse:collapse;margin:8px 0;font-size:.92rem;max-width:100%}
+.tbl th,.tbl td{border:1px solid var(--line);padding:5px 9px;text-align:center}
+.tbl th{background:#0f2442;color:var(--blue2)}
+.tbl tr.hl td{background:rgba(251,191,36,.15)}.tbl tr.hlmax td{background:rgba(34,197,94,.18)}.tbl tr.hlmin td{background:rgba(30,136,255,.2)}
+.scrollx{overflow-x:auto}
+.vec{position:relative;display:inline-block;padding-top:.38em;line-height:1.05}
+.vec::before{content:"";position:absolute;left:1px;right:2px;top:.12em;border-top:1.4px solid currentColor}
+.vec::after{content:"";position:absolute;right:1px;top:-.03em;width:.3em;height:.3em;border-top:1.4px solid currentColor;border-right:1.4px solid currentColor;transform:rotate(45deg)}
+.ov{text-decoration:overline}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.9em;margin:0 2px;line-height:1.25}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.sq{border-top:1px solid currentColor;padding:0 2px;margin-left:1px}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;background:var(--blue);color:#fff}
+button.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+button.sm{padding:4px 9px;font-size:.85rem}
+button:hover{filter:brightness(1.12)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+input,select,textarea{background:#08111f;color:var(--ink);border:1px solid #27406a;border-radius:8px;padding:5px 8px;font:inherit;max-width:100%}
+textarea{width:100%}
+label{display:block;margin:6px 0}
+label.chk{display:flex;gap:8px;align-items:center}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ex .q{margin-bottom:8px}.ex h4,.card h4{color:var(--blue2);margin-bottom:6px}
+.sol{margin-top:10px;padding:10px 14px;border-left:3px solid var(--ok);background:rgba(34,197,94,.07);border-radius:8px;line-height:1.9}
+.hidden{display:none!important}
+.lv{display:inline-block;font-size:.75rem;font-weight:700;border-radius:20px;padding:1px 10px;margin-right:6px;vertical-align:middle}
+.lv1{background:#064e3b;color:#6ee7b7}.lv2{background:#0c3b7a;color:#93c5fd}.lv3{background:#78350f;color:#fcd34d}.lv4{background:#7f1d1d;color:#fca5a5}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);padding:5px 12px;font-size:.88rem}
+.chips button.on{background:var(--blue);border-color:var(--blue)}
+/* mô phỏng */
+.modes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.modes button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);font-size:.88rem}
+.modes button.on{background:var(--blue);border-color:var(--blue)}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr);gap:14px;align-items:start}
+.simgrid.one{grid-template-columns:1fr 1fr}
+.stage{padding:8px}
+svg.plane{width:100%;height:auto;display:block;background:#060c17;border-radius:10px;touch-action:none;user-select:none}
+.drag{cursor:grab}.drag:active{cursor:grabbing}
+.out{margin-top:10px;padding:10px 12px;background:#08111f;border:1px solid var(--line);border-radius:10px;line-height:1.8;overflow-x:auto}
+.okc{color:#4ade80}.badc{color:#fb7185}.hlc{color:var(--warn)}
+.big{font-size:1.25rem;margin:4px 0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row2 input{width:100%}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.row3 input{width:100%}
+.tight{margin:4px 0 4px 20px}
+.stgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.stgrid div{background:#0f2442;border-radius:9px;padding:6px 9px}.stgrid small{display:block;color:var(--muted);font-size:.78rem}
+/* trang chủ */
+.hero{background:radial-gradient(circle at 15% 20%,rgba(30,136,255,.35),transparent 55%),linear-gradient(135deg,#0b1f3f,#05080e);border:1px solid #1e5bb8;border-radius:18px;padding:26px;margin-bottom:18px}
+.hero h2{font-size:1.6rem}.hero p{color:#c7d6ee;max-width:760px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.chcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.chcard h3{font-size:1rem;color:var(--blue2);margin-bottom:6px}
+.chcard button{display:block;width:100%;text-align:left;background:none;color:var(--ink);padding:5px 6px;font-weight:500;border-radius:8px}
+.chcard button:hover{background:var(--panel2)}
+/* đề ôn tập */
+.exsel fieldset{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px}
+.exsel legend{color:var(--blue2);font-weight:700;padding:0 6px}
+.exsel label{display:flex;gap:8px;align-items:center;margin:3px 0}
+.cnt{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+.cnt input{width:70px}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.qcard .qh{font-weight:700;color:var(--blue2)}
+.qcard .src{font-size:.75rem;color:var(--muted);float:right}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.opt{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:6px 10px;cursor:pointer;background:#08111f;margin:0}
+.opt.sel{border-color:var(--blue);background:rgba(30,136,255,.15)}
+.opt.right{border-color:var(--ok);background:rgba(34,197,94,.15)}.opt.wrong{border-color:var(--bad);background:rgba(244,63,94,.15)}
+.tfrow{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.tfrow .tfb{display:flex;gap:4px}.tfb button{padding:4px 10px;background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.tfb button.sel{background:var(--blue);border-color:var(--blue)}
+.tfrow.right{background:rgba(34,197,94,.08)}.tfrow.wrong{background:rgba(244,63,94,.08)}
+.expl{margin-top:8px;font-size:.92rem;color:#c7d6ee;border-left:3px solid var(--warn);padding-left:10px}
+.part{font-size:1.1rem;color:#fff;background:linear-gradient(90deg,#0e3f8a,transparent);padding:6px 12px;border-radius:9px;margin:18px 0 10px}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.score div{background:#0f2442;border-radius:12px;padding:10px;text-align:center}.score b{display:block;font-size:1.5rem}
+.score .tot{background:linear-gradient(135deg,#1e88ff,#0a3d91)}
+.sticky{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:16px 0 6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.timer{font-variant-numeric:tabular-nums;color:var(--warn);font-weight:700}
+.mark{font-weight:700;margin-left:6px}
+@media (max-width:1000px){.simgrid,.simgrid.one{grid-template-columns:1fr}}
+@media (max-width:860px){
+ .layout{grid-template-columns:1fr}
+ nav.side{position:fixed;left:0;top:60px;width:min(300px,86vw);z-index:25;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 30px #000}
+ nav.side.open{transform:none}
+ #menuBtn{display:block}
+ .opts,.row2,.row3,.stgrid{grid-template-columns:1fr}
+ header small{display:none}
+}
+.figrow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:12px 0}
+.fg{flex:1 1 270px;margin:0;background:#07101d;border:1px solid var(--line);border-radius:12px;padding:8px 8px 6px}
+.fg svg{width:100%;height:auto;display:block}
+.fg figcaption{font-size:.84rem;color:var(--muted);text-align:center;margin-top:4px;line-height:1.5}
+@media print{nav.side,header.top,.sticky,.tabs{display:none}.layout{display:block}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">12</div>
+  <div><h1>Toán 12 – Tập một</h1><small>Kết nối tri thức với cuộc sống · Tóm tắt · Ví dụ · Luyện tập · Mô phỏng · Đề ôn tập</small></div>
+  <button id="menuBtn" class="secondary" aria-label="Mở mục lục">☰ Mục lục</button>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Mục lục"></nav>
+  <main id="main"></main>
+</div>
+<script>
+(() => {
+"use strict";
+// ===== HÀM TIỆN ÍCH KÍ HIỆU TOÁN =====
+const V = s => `<span class="vec">${s}</span>`;
+const OV = s => `<span class="ov">${s}</span>`;
+const fr = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const sq = s => `√<span class="sq">${s}</span>`;
+
+const LES = {};
+
+// ================= BÀI 1 =================
+LES[1] = {
+  ch: 1, t: "Tính đơn điệu và cực trị của hàm số", sim: { type: "func", opt: { mode: "mono", a: 1, b: -3, c: 0, d: 2 } },
+  sum: `
+<h3>1. Tính đơn điệu của hàm số</h3>
+<div class="box">Giả sử hàm số <i>y</i> = <i>f</i>(<i>x</i>) có đạo hàm trên khoảng <i>K</i>:<br>
+• Nếu <i>f</i>'(<i>x</i>) &gt; 0 với mọi <i>x</i> ∈ <i>K</i> thì hàm số <b>đồng biến</b> trên <i>K</i>.<br>
+• Nếu <i>f</i>'(<i>x</i>) &lt; 0 với mọi <i>x</i> ∈ <i>K</i> thì hàm số <b>nghịch biến</b> trên <i>K</i>.<br>
+<i>Mở rộng:</i> Nếu <i>f</i>'(<i>x</i>) ≥ 0 (hoặc ≤ 0) trên <i>K</i> và <i>f</i>'(<i>x</i>) = 0 chỉ tại hữu hạn điểm thì hàm số vẫn đồng biến (nghịch biến) trên <i>K</i>.</div>
+<p><b>Các bước xét tính đơn điệu:</b> Tìm tập xác định <i>D</i> → Tính <i>f</i>'(<i>x</i>), tìm điểm làm <i>f</i>'(<i>x</i>) = 0 hoặc không xác định → Lập bảng biến thiên → Kết luận các khoảng đồng biến, nghịch biến.</p>
+<h3>2. Cực trị của hàm số</h3>
+<div class="box">Cho hàm số <i>y</i> = <i>f</i>(<i>x</i>) liên tục trên khoảng (<i>a</i>; <i>b</i>) chứa <i>x</i><sub>0</sub> và có đạo hàm trên (<i>a</i>; <i>b</i>) \\ {<i>x</i><sub>0</sub>}:<br>
+• Nếu <i>f</i>'(<i>x</i>) đổi dấu từ <b>dương sang âm</b> khi qua <i>x</i><sub>0</sub> thì <i>x</i><sub>0</sub> là <b>điểm cực đại</b> của hàm số (<i>y</i><sub>CĐ</sub> = <i>f</i>(<i>x</i><sub>0</sub>)).<br>
+• Nếu <i>f</i>'(<i>x</i>) đổi dấu từ <b>âm sang dương</b> khi qua <i>x</i><sub>0</sub> thì <i>x</i><sub>0</sub> là <b>điểm cực tiểu</b> của hàm số (<i>y</i><sub>CT</sub> = <i>f</i>(<i>x</i><sub>0</sub>)).</div>
+<p class="note">Phân biệt: <i>x</i><sub>0</sub> là điểm cực trị của <b>hàm số</b>; <i>y</i><sub>0</sub> = <i>f</i>(<i>x</i><sub>0</sub>) là giá trị cực trị; điểm <i>M</i>(<i>x</i><sub>0</sub>; <i>y</i><sub>0</sub>) là điểm cực trị của <b>đồ thị</b> hàm số.</p>`,
+  ex: [
+    { q: `Tìm các khoảng đơn điệu và cực trị của hàm số <i>y</i> = <i>x</i>³ − 3<i>x</i> + 2.`,
+      s: `Tập xác định: <i>D</i> = ℝ. Đạo hàm: <i>y</i>' = 3<i>x</i>² − 3 = 3(<i>x</i>² − 1); <i>y</i>' = 0 ⇔ <i>x</i> = −1 hoặc <i>x</i> = 1.<br>
+      Trên (−∞; −1) và (1; +∞), <i>y</i>' &gt; 0 ⇒ hàm số <b>đồng biến</b>; trên (−1; 1), <i>y</i>' &lt; 0 ⇒ hàm số <b>nghịch biến</b>.<br>
+      Hàm số đạt cực đại tại <i>x</i> = −1, <i>y</i><sub>CĐ</sub> = 4; đạt cực tiểu tại <i>x</i> = 1, <i>y</i><sub>CT</sub> = 0.`,
+      sim: { mode: "mono", a: 1, b: 0, c: -3, d: 2 } },
+    { q: `Xét tính đơn điệu và cực trị của hàm số <i>y</i> = ${fr("<i>x</i>² − 2<i>x</i> + 2", "<i>x</i> − 1")}.`,
+      s: `<i>D</i> = ℝ \\ {1}. Viết lại <i>y</i> = <i>x</i> − 1 + ${fr(1, "<i>x</i> − 1")} ⇒ <i>y</i>' = 1 − ${fr(1, "(<i>x</i> − 1)²")} = ${fr("<i>x</i>(<i>x</i> − 2)", "(<i>x</i> − 1)²")}.<br>
+      <i>y</i>' = 0 ⇔ <i>x</i> = 0 hoặc <i>x</i> = 2.<br>
+      Hàm số đồng biến trên (−∞; 0) và (2; +∞); nghịch biến trên (0; 1) và (1; 2).<br>
+      Cực đại tại <i>x</i> = 0, <i>y</i><sub>CĐ</sub> = −2; cực tiểu tại <i>x</i> = 2, <i>y</i><sub>CT</sub> = 2.` },
+    { q: `Tìm tất cả giá trị của tham số <i>m</i> để hàm số <i>y</i> = ${fr(1, 3)}<i>x</i>³ − <i>mx</i>² + (2<i>m</i> − 1)<i>x</i> + 5 đồng biến trên ℝ.`,
+      s: `<i>y</i>' = <i>x</i>² − 2<i>mx</i> + 2<i>m</i> − 1. Hàm số đồng biến trên ℝ ⇔ <i>y</i>' ≥ 0, ∀<i>x</i> ∈ ℝ (dấu “=” tại hữu hạn điểm)<br>
+      ⇔ Δ' = <i>m</i>² − (2<i>m</i> − 1) ≤ 0 ⇔ (<i>m</i> − 1)² ≤ 0 ⇔ <b><i>m</i> = 1</b>.` }
+  ],
+  pr: [
+    { lv: 1, q: `Tìm các khoảng đồng biến, nghịch biến của hàm số <i>y</i> = −<i>x</i>³ + 3<i>x</i>² − 1.`,
+      s: `<i>y</i>' = −3<i>x</i>² + 6<i>x</i> = 0 ⇔ <i>x</i> = 0 hoặc <i>x</i> = 2. Đồng biến trên (0; 2); nghịch biến trên (−∞; 0) và (2; +∞).`,
+      sim: { mode: "mono", a: -1, b: 3, c: 0, d: -1 } },
+    { lv: 1, q: `Tìm cực trị của hàm số <i>y</i> = <i>x</i>⁴ − 2<i>x</i>² + 3.`,
+      s: `<i>y</i>' = 4<i>x</i>³ − 4<i>x</i> = 4<i>x</i>(<i>x</i>² − 1) = 0 ⇔ <i>x</i> ∈ {−1; 0; 1}. Cực đại tại <i>x</i> = 0 (<i>y</i><sub>CĐ</sub> = 3); cực tiểu tại <i>x</i> = ±1 (<i>y</i><sub>CT</sub> = 2).` },
+    { lv: 2, q: `Xét tính đơn điệu của hàm số <i>y</i> = ${fr("2<i>x</i> − 1", "<i>x</i> + 1")}.`,
+      s: `<i>D</i> = ℝ \\ {−1}. <i>y</i>' = ${fr(3, "(<i>x</i> + 1)²")} &gt; 0, ∀<i>x</i> ≠ −1. Hàm số đồng biến trên (−∞; −1) và (−1; +∞).` },
+    { lv: 2, q: `Tìm điểm cực trị của hàm số <i>y</i> = <i>x</i> − 2ln <i>x</i> trên (0; +∞).`,
+      s: `<i>y</i>' = 1 − ${fr(2, "<i>x</i>")} = ${fr("<i>x</i> − 2", "<i>x</i>")} = 0 ⇔ <i>x</i> = 2. Đổi dấu từ âm sang dương qua <i>x</i> = 2 nên <i>x</i> = 2 là điểm cực tiểu, <i>y</i><sub>CT</sub> = 2 − 2ln 2.` },
+    { lv: 3, q: `Tìm <i>m</i> để hàm số <i>y</i> = ${fr("<i>mx</i> − 4", "<i>x</i> − <i>m</i>")} nghịch biến trên từng khoảng xác định.`,
+      s: `<i>y</i>' = ${fr("−<i>m</i>² + 4", "(<i>x</i> − <i>m</i>)²")} &lt; 0 ⇔ −<i>m</i>² + 4 &lt; 0 ⇔ <i>m</i> &lt; −2 hoặc <i>m</i> &gt; 2.` },
+    { lv: 4, q: `Tìm <i>m</i> để hàm số <i>y</i> = <i>x</i>³ − 3<i>mx</i>² + 3(<i>m</i>² − 1)<i>x</i> − <i>m</i>³ đạt cực đại tại <i>x</i> = 2.`,
+      s: `<i>y</i>' = 3<i>x</i>² − 6<i>mx</i> + 3(<i>m</i>² − 1); <i>y</i>'' = 6<i>x</i> − 6<i>m</i>.<br>
+      <i>y</i>'(2) = 0 ⇔ 12 − 12<i>m</i> + 3<i>m</i>² − 3 = 0 ⇔ <i>m</i>² − 4<i>m</i> + 3 = 0 ⇔ <i>m</i> = 1 hoặc <i>m</i> = 3.<br>
+      Với <i>m</i> = 1: <i>y</i>''(2) = 6 &gt; 0 (cực tiểu, loại). Với <i>m</i> = 3: <i>y</i>''(2) = −6 &lt; 0 (cực đại, nhận). Vậy <b><i>m</i> = 3</b>.` }
+  ],
+  bank: {
+    mc: [
+      { q: `Hàm số <i>y</i> = <i>x</i>³ − 3<i>x</i> + 1 nghịch biến trên khoảng nào?`, o: [`(−1; 1)`, `(−∞; −1)`, `(1; +∞)`, `(−∞; +∞)`], a: 0, e: `<i>y</i>' = 3<i>x</i>² − 3 &lt; 0 ⇔ −1 &lt; <i>x</i> &lt; 1.` },
+      { q: `Hàm số <i>y</i> = ${fr("<i>x</i> + 2", "<i>x</i> − 1")} có bao nhiêu điểm cực trị?`, o: [`0`, `1`, `2`, `3`], a: 0, e: `<i>y</i>' = ${fr(-3, "(<i>x</i> − 1)²")} &lt; 0 luôn âm nên không có cực trị.` },
+      { q: `Giá trị cực đại của hàm số <i>y</i> = −<i>x</i>³ + 3<i>x</i> + 2 là`, o: [`4`, `1`, `0`, `−1`], a: 0, e: `<i>y</i>' = −3<i>x</i>² + 3 = 0 ⇔ <i>x</i> = ±1; cực đại tại <i>x</i> = 1, <i>y</i>(1) = 4.` },
+      { q: `Hàm số <i>y</i> = <i>x</i>⁴ − 2<i>x</i>² + 5 đạt cực tiểu tại`, o: [`<i>x</i> = −1 và <i>x</i> = 1`, `<i>x</i> = 0`, `<i>x</i> = 2`, `<i>x</i> = 4`], a: 0, e: `<i>y</i>' = 4<i>x</i>(<i>x</i>² − 1) đổi dấu từ âm sang dương qua ±1.` },
+      { q: `Cho <i>f</i>'(<i>x</i>) = <i>x</i>(<i>x</i> − 1)²(<i>x</i> + 2). Số điểm cực trị của hàm số <i>f</i>(<i>x</i>) là`, o: [`2`, `3`, `1`, `4`], a: 0, e: `<i>f</i>'(<i>x</i>) chỉ đổi dấu qua nghiệm bội lẻ <i>x</i> = 0 và <i>x</i> = −2.` },
+      { q: `Hàm số <i>y</i> = <i>x</i> + ${fr(4, "<i>x</i>")} đạt cực tiểu tại`, o: [`<i>x</i> = 2`, `<i>x</i> = −2`, `<i>x</i> = 4`, `<i>x</i> = 1`], a: 0, e: `<i>y</i>' = 1 − ${fr(4, "<i>x</i>²")} = 0 ⇔ <i>x</i> = ±2; <i>y</i>''(2) = ${fr(8, 8)} &gt; 0.` },
+      { q: `Tất cả giá trị của <i>m</i> để hàm số <i>y</i> = ${fr("<i>x</i> − <i>m</i>", "<i>x</i> + 1")} đồng biến trên từng khoảng xác định là`, o: [`<i>m</i> &gt; −1`, `<i>m</i> ≥ −1`, `<i>m</i> &lt; −1`, `<i>m</i> ≤ −1`], a: 0, e: `<i>y</i>' = ${fr("1 + <i>m</i>", "(<i>x</i> + 1)²")} &gt; 0 ⇔ <i>m</i> &gt; −1.` }
+    ],
+    tf: [
+      { q: `Cho hàm số <i>y</i> = <i>x</i>³ − 3<i>x</i>² + 2.`, s: [[`Đạo hàm của hàm số là <i>y</i>' = 3<i>x</i>² − 6<i>x</i>.`, true], [`Hàm số đồng biến trên khoảng (0; 2).`, false], [`Điểm cực đại của đồ thị hàm số là (0; 2).`, true], [`Giá trị cực tiểu của hàm số bằng −2.`, true]], e: `<i>y</i>' &lt; 0 trên (0; 2) nên nghịch biến; <i>y</i>(0) = 2 (CĐ), <i>y</i>(2) = −2 (CT).` },
+      { q: `Cho hàm số <i>y</i> = ${fr("<i>x</i>² + 3", "<i>x</i> + 1")}.`, s: [[`Tập xác định của hàm số là <i>D</i> = ℝ \\ {−1}.`, true], [`Hàm số đồng biến trên khoảng (1; +∞).`, true], [`Hàm số có hai điểm cực trị là <i>x</i> = −3 và <i>x</i> = 1.`, true], [`Giá trị cực đại của hàm số nhỏ hơn giá trị cực tiểu.`, true]], e: `<i>y</i>' = ${fr("<i>x</i>² + 2<i>x</i> − 3", "(<i>x</i> + 1)²")}; <i>y</i><sub>CĐ</sub> = <i>y</i>(−3) = −6 &lt; <i>y</i><sub>CT</sub> = <i>y</i>(1) = 2.` }
+    ],
+    sa: [
+      { q: `Tìm giá trị cực tiểu của hàm số <i>y</i> = <i>x</i>³ − 6<i>x</i>² + 9<i>x</i> + 1.`, a: "1", e: `<i>y</i>' = 3(<i>x</i> − 1)(<i>x</i> − 3); cực tiểu tại <i>x</i> = 3, <i>y</i>(3) = 1.` },
+      { q: `Có bao nhiêu giá trị nguyên của <i>m</i> ∈ [−5; 5] để hàm số <i>y</i> = <i>x</i>³ − 3<i>mx</i>² + 3(2<i>m</i> − 1)<i>x</i> + 1 đồng biến trên ℝ?`, a: "1", e: `Δ' = 9<i>m</i>² − 9(2<i>m</i> − 1) = 9(<i>m</i> − 1)² ≤ 0 ⇔ <i>m</i> = 1.` },
+      { q: `Biết đồ thị hàm số <i>y</i> = <i>x</i>³ + <i>ax</i>² + <i>bx</i> + <i>c</i> đạt cực tiểu tại <i>A</i>(1; −2) và đi qua <i>B</i>(0; 2). Tính <i>a</i> + <i>b</i> + <i>c</i>.`, a: "-2", e: `<i>f</i>(1) = 1 + <i>a</i> + <i>b</i> + <i>c</i> = −2 ⇒ <i>a</i> + <i>b</i> + <i>c</i> = −3? Khoan: 1 + a + b + c = −2 ⇒ a + b + c = −3. Kiểm tra: c = 2, y'(1) = 3 + 2a + b = 0, a + b = −5 ⇒ a = 2, b = −7, c = 2 ⇒ a + b + c = −3.` }
+    ]
+  }
+};
+LES[1].bank.sa[2].a = "-3";
+
+// ================= BÀI 2 =================
+LES[2] = {
+  ch: 1, t: "Giá trị lớn nhất và giá trị nhỏ nhất của hàm số", sim: { type: "func", opt: { mode: "minmax", a: 1, b: -3, c: 0, d: 2, lo: -1, hi: 3 } },
+  sum: `
+<h3>1. Định nghĩa</h3>
+<div class="box">Cho hàm số <i>y</i> = <i>f</i>(<i>x</i>) xác định trên tập <i>D</i>:<br>
+• <i>M</i> = max<sub><i>D</i></sub> <i>f</i>(<i>x</i>) ⇔ <i>f</i>(<i>x</i>) ≤ <i>M</i> với mọi <i>x</i> ∈ <i>D</i> và tồn tại <i>x</i><sub>0</sub> ∈ <i>D</i> sao cho <i>f</i>(<i>x</i><sub>0</sub>) = <i>M</i>.<br>
+• <i>m</i> = min<sub><i>D</i></sub> <i>f</i>(<i>x</i>) ⇔ <i>f</i>(<i>x</i>) ≥ <i>m</i> với mọi <i>x</i> ∈ <i>D</i> và tồn tại <i>x</i><sub>0</sub> ∈ <i>D</i> sao cho <i>f</i>(<i>x</i><sub>0</sub>) = <i>m</i>.</div>
+<h3>2. Cách tìm GTLN, GTNN trên đoạn [<i>a</i>; <i>b</i>]</h3>
+<div class="box">Mọi hàm số liên tục trên đoạn [<i>a</i>; <i>b</i>] đều có GTLN và GTNN trên đoạn đó.<br>
+<b>Quy tắc (khi <i>f</i> có đạo hàm trên (<i>a</i>; <i>b</i>)):</b><br>
+1) Tìm các điểm <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>, … ∈ (<i>a</i>; <i>b</i>) tại đó <i>f</i>'(<i>x</i>) = 0 hoặc <i>f</i>'(<i>x</i>) không xác định.<br>
+2) Tính <i>f</i>(<i>a</i>), <i>f</i>(<i>x</i><sub>1</sub>), <i>f</i>(<i>x</i><sub>2</sub>), …, <i>f</i>(<i>b</i>).<br>
+3) Số lớn nhất trong các giá trị đó là max<sub>[<i>a</i>; <i>b</i>]</sub> <i>f</i>(<i>x</i>), số nhỏ nhất là min<sub>[<i>a</i>; <i>b</i>]</sub> <i>f</i>(<i>x</i>).</div>
+<p class="note">Nếu bài toán trên khoảng mở (<i>a</i>; <i>b</i>) hoặc nửa khoảng, cần lập bảng biến thiên để kết luận.</p>`,
+  ex: [
+    { q: `Tìm giá trị lớn nhất và giá trị nhỏ nhất của hàm số <i>f</i>(<i>x</i>) = <i>x</i>³ − 3<i>x</i> + 2 trên đoạn [−1; 3].`,
+      s: `<i>f</i>'(<i>x</i>) = 3<i>x</i>² − 3 = 0 ⇔ <i>x</i> = −1 hoặc <i>x</i> = 1 ∈ (−1; 3).<br>
+      Tính: <i>f</i>(−1) = 4; <i>f</i>(1) = 0; <i>f</i>(3) = 20.<br>
+      Vậy max<sub>[−1; 3]</sub> <i>f</i>(<i>x</i>) = <b>20</b> (tại <i>x</i> = 3) và min<sub>[−1; 3]</sub> <i>f</i>(<i>x</i>) = <b>0</b> (tại <i>x</i> = 1).`,
+      sim: { mode: "minmax", a: 1, b: 0, c: -3, d: 2, lo: -1, hi: 3 } },
+    { q: `Tìm GTLN, GTNN của hàm số <i>y</i> = <i>x</i> + ${fr(4, "<i>x</i>")} trên đoạn [1; 3].`,
+      s: `<i>y</i>' = 1 − ${fr(4, "<i>x</i>²")} = 0 ⇔ <i>x</i> = 2 ∈ (1; 3) (loại <i>x</i> = −2).<br>
+      <i>y</i>(1) = 5; <i>y</i>(2) = 4; <i>y</i>(3) = ${fr(13, 3)} ≈ 4,33.<br>
+      Vậy max<sub>[1; 3]</sub> <i>y</i> = <b>5</b> và min<sub>[1; 3]</sub> <i>y</i> = <b>4</b>.` },
+    { q: `Từ một tấm bìa hình vuông cạnh 12 cm, người ta cắt bỏ ở bốn góc bốn hình vuông bằng nhau cạnh <i>x</i> (cm) rồi gập lại thành cái hộp không nắp. Tìm <i>x</i> để thể tích hộp lớn nhất.`,
+      s: `Điều kiện: 0 &lt; <i>x</i> &lt; 6. Đáy hộp là hình vuông cạnh 12 − 2<i>x</i>, chiều cao <i>x</i>.<br>
+      Thể tích: <i>V</i>(<i>x</i>) = <i>x</i>(12 − 2<i>x</i>)² = 4<i>x</i>³ − 48<i>x</i>² + 144<i>x</i>.<br>
+      <i>V</i>'(<i>x</i>) = 12<i>x</i>² − 96<i>x</i> + 144 = 12(<i>x</i> − 2)(<i>x</i> − 6) = 0 ⇔ <i>x</i> = 2 ∈ (0; 6).<br>
+      Lập BBT trên (0; 6): <i>V</i> đạt GTLN tại <b><i>x</i> = 2 cm</b>, <i>V</i><sub>max</sub> = 128 cm³.` }
+  ],
+  pr: [
+    { lv: 1, q: `Tìm GTLN, GTNN của hàm số <i>y</i> = <i>x</i>³ − 3<i>x</i>² + 5 trên đoạn [0; 3].`,
+      s: `<i>y</i>' = 3<i>x</i>² − 6<i>x</i> = 0 ⇔ <i>x</i> = 0 hoặc <i>x</i> = 2. <i>y</i>(0) = 5, <i>y</i>(2) = 1, <i>y</i>(3) = 5 ⇒ max = 5, min = 1.`,
+      sim: { mode: "minmax", a: 1, b: -3, c: 0, d: 5, lo: 0, hi: 3 } },
+    { lv: 1, q: `Tìm GTLN, GTNN của hàm số <i>y</i> = ${fr("2<i>x</i> + 1", "<i>x</i> − 1")} trên đoạn [2; 4].`,
+      s: `<i>y</i>' = ${fr(-3, "(<i>x</i> − 1)²")} &lt; 0 nên hàm nghịch biến trên [2; 4]. max = <i>y</i>(2) = 5; min = <i>y</i>(4) = 3.` },
+    { lv: 2, q: `Tìm GTLN, GTNN của hàm số <i>y</i> = ${sq("4 − <i>x</i>²")}.`,
+      s: `Tập xác định [−2; 2]. Vì 0 ≤ 4 − <i>x</i>² ≤ 4 nên 0 ≤ <i>y</i> ≤ 2. min = 0 (tại <i>x</i> = ±2), max = 2 (tại <i>x</i> = 0).` },
+    { lv: 2, q: `Tìm GTLN, GTNN của hàm số <i>y</i> = <i>x</i>·e<sup>−<i>x</i></sup> trên đoạn [0; 2].`,
+      s: `<i>y</i>' = (1 − <i>x</i>)e<sup>−<i>x</i></sup> = 0 ⇔ <i>x</i> = 1. <i>y</i>(0) = 0, <i>y</i>(1) = ${fr(1, "e")}, <i>y</i>(2) = ${fr(2, "e²")}. max = ${fr(1, "e")}, min = 0.` },
+    { lv: 3, q: `Tìm GTNN của hàm số <i>y</i> = <i>x</i> + ${fr(9, "<i>x</i> − 1")} trên khoảng (1; +∞).`,
+      s: `<i>y</i> = (<i>x</i> − 1) + ${fr(9, "<i>x</i> − 1")} + 1 ≥ 2${sq(9)} + 1 = 7 (hoặc dùng đạo hàm <i>y</i>' = 0 ⇔ <i>x</i> = 4). GTNN bằng <b>7</b> khi <i>x</i> = 4.` },
+    { lv: 4, q: `Một nhà sản xuất muốn làm lon nước hình trụ có thể tích 1 000 cm³. Tìm bán kính đáy <i>r</i> (cm) để diện tích toàn phần của lon nhỏ nhất (làm tròn đến hàng phần mười).`,
+      s: `<i>V</i> = π<i>r</i>²<i>h</i> = 1000 ⇒ <i>h</i> = ${fr(1000, "π<i>r</i>²")}.<br>
+      <i>S</i><sub>tp</sub>(<i>r</i>) = 2π<i>r</i>² + 2π<i>rh</i> = 2π<i>r</i>² + ${fr(2000, "<i>r</i>")} (<i>r</i> &gt; 0).<br>
+      <i>S</i>'<sub>tp</sub>(<i>r</i>) = 4π<i>r</i> − ${fr(2000, "<i>r</i>²")} = 0 ⇔ <i>r</i>³ = ${fr(500, "π")} ⇔ <i>r</i> = ³√(${fr(500, "π")}) ≈ <b>5,4 cm</b>.` }
+  ],
+  bank: {
+    mc: [
+      { q: `GTLN của hàm số <i>y</i> = <i>x</i>³ − 3<i>x</i> + 1 trên đoạn [0; 2] là`, o: [`3`, `1`, `−1`, `5`], a: 0, e: `<i>y</i>(0) = 1, <i>y</i>(1) = −1, <i>y</i>(2) = 3.` },
+      { q: `GTNN của hàm số <i>y</i> = ${fr("<i>x</i> − 1", "<i>x</i> + 1")} trên đoạn [0; 3] là`, o: [`−1`, `0`, `${fr(1, 2)}`, `1`], a: 0, e: `<i>y</i>' &gt; 0 nên hàm đồng biến: min = <i>y</i>(0) = −1.` },
+      { q: `GTLN của hàm số <i>y</i> = −<i>x</i>⁴ + 2<i>x</i>² + 3 trên đoạn [−1; 2] là`, o: [`4`, `3`, `−5`, `5`], a: 0, e: `<i>y</i>' = −4<i>x</i>(<i>x</i>² − 1) = 0; <i>y</i>(±1) = 4, <i>y</i>(0) = 3, <i>y</i>(2) = −5.` },
+      { q: `GTNN của hàm số <i>y</i> = <i>x</i> + ${fr(4, "<i>x</i>")} trên đoạn [1; 4] là`, o: [`4`, `5`, `2`, `3`], a: 0, e: `<i>y</i>(1) = 5, <i>y</i>(2) = 4, <i>y</i>(4) = 5.` },
+      { q: `GTLN của hàm số <i>y</i> = ${sq("9 − <i>x</i>²")} là`, o: [`3`, `9`, `0`, `−3`], a: 0, e: `0 ≤ 9 − <i>x</i>² ≤ 9.` },
+      { q: `Cho hàm số <i>y</i> = <i>f</i>(<i>x</i>) liên tục trên [−2; 3] và có BBT đạt đỉnh cao nhất tại <i>x</i> = 1 với <i>y</i>(1) = 5. Khẳng định nào đúng?`, o: [`max<sub>[−2; 3]</sub> <i>f</i>(<i>x</i>) = 5`, `min<sub>[−2; 3]</sub> <i>f</i>(<i>x</i>) = 1`, `max<sub>[−2; 3]</sub> <i>f</i>(<i>x</i>) = 1`, `<i>f</i>(<i>x</i>) không có GTNN trên [−2; 3]`], a: 0, e: `Hàm liên tục trên đoạn luôn có GTLN và GTNN.` }
+    ],
+    tf: [
+      { q: `Cho hàm số <i>f</i>(<i>x</i>) = <i>x</i>³ − 3<i>x</i>² − 9<i>x</i> + 5 trên đoạn [−2; 4].`, s: [[`<i>f</i>'(<i>x</i>) = 0 có hai nghiệm phân biệt thuộc (−2; 4).`, true], [`<i>f</i>(−1) = 10.`, true], [`min<sub>[−2; 4]</sub> <i>f</i>(<i>x</i>) = −22.`, true], [`max<sub>[−2; 4]</sub> <i>f</i>(<i>x</i>) = 15.`, false]], e: `<i>f</i>'(<i>x</i>) = 0 ⇔ <i>x</i> = −1 hoặc <i>x</i> = 3; <i>f</i>(−2) = 3, <i>f</i>(−1) = 10, <i>f</i>(3) = −22, <i>f</i>(4) = −15.` },
+      { q: `Một vật chuyển động theo quy luật <i>s</i>(<i>t</i>) = −${fr(1, 3)}<i>t</i>³ + 6<i>t</i>² (m), <i>t</i> ∈ [0; 12] (giây).`, s: [[`Vận tốc tức thời là <i>v</i>(<i>t</i>) = −<i>t</i>² + 12<i>t</i> (m/s).`, true], [`Vật đạt vận tốc lớn nhất tại <i>t</i> = 6 giây.`, true], [`Vận tốc lớn nhất của vật bằng 36 m/s.`, true], [`Trong 12 giây đầu, vận tốc của vật luôn tăng.`, false]], e: `<i>v</i>(<i>t</i>) = <i>s</i>'(<i>t</i>) = −<i>t</i>² + 12<i>t</i> đạt max bằng 36 tại <i>t</i> = 6.` }
+    ],
+    sa: [
+      { q: `Tìm giá trị lớn nhất của hàm số <i>y</i> = <i>x</i>³ − 3<i>x</i> + 4 trên đoạn [0; 2].`, a: "6", e: `<i>y</i>(0) = 4, <i>y</i>(1) = 2, <i>y</i>(2) = 6.` },
+      { q: `Tìm giá trị nhỏ nhất của hàm số <i>y</i> = <i>x</i> + ${fr(16, "<i>x</i>")} trên khoảng (0; +∞).`, a: "8", e: `<i>y</i>' = 0 ⇔ <i>x</i> = 4; <i>y</i>(4) = 8.` },
+      { q: `Cắt bốn góc tấm bìa vuông cạnh 18 cm bốn hình vuông cạnh <i>x</i> (cm) để gập thành hộp không nắp có thể tích lớn nhất. Tìm <i>x</i>.`, a: "3", e: `<i>V</i>(<i>x</i>) = <i>x</i>(18 − 2<i>x</i>)² đạt cực đại tại <i>x</i> = ${fr(18, 6)} = 3.` }
+    ]
+  }
+};
+
+// ================= BÀI 3 =================
+LES[3] = {
+  ch: 1, t: "Đường tiệm cận của đồ thị hàm số", sim: { type: "asym", opt: { p: 1, q: -2, r: 1, s: -1, u: 1 } },
+  sum: `
+<h3>1. Đường tiệm cận ngang</h3>
+<div class="box">Đường thẳng <i>y</i> = <i>y</i><sub>0</sub> là <b>đường tiệm cận ngang</b> của đồ thị hàm số <i>y</i> = <i>f</i>(<i>x</i>) nếu:<br>
+lim<sub><i>x</i>→+∞</sub> <i>f</i>(<i>x</i>) = <i>y</i><sub>0</sub> &nbsp;hoặc&nbsp; lim<sub><i>x</i>→−∞</sub> <i>f</i>(<i>x</i>) = <i>y</i><sub>0</sub>.</div>
+<h3>2. Đường tiệm cận đứng</h3>
+<div class="box">Đường thẳng <i>x</i> = <i>x</i><sub>0</sub> là <b>đường tiệm cận đứng</b> của đồ thị hàm số <i>y</i> = <i>f</i>(<i>x</i>) nếu ít nhất một trong các điều kiện sau xảy ra:<br>
+lim<sub><i>x</i>→<i>x</i><sub>0</sub>⁺</sub> <i>f</i>(<i>x</i>) = ±∞ &nbsp;hoặc&nbsp; lim<sub><i>x</i>→<i>x</i><sub>0</sub>⁻</sub> <i>f</i>(<i>x</i>) = ±∞.</div>
+<h3>3. Đường tiệm cận xiên</h3>
+<div class="box">Đường thẳng <i>y</i> = <i>ax</i> + <i>b</i> (<i>a</i> ≠ 0) là <b>đường tiệm cận xiên</b> của đồ thị hàm số <i>y</i> = <i>f</i>(<i>x</i>) nếu:<br>
+lim<sub><i>x</i>→+∞</sub> [<i>f</i>(<i>x</i>) − (<i>ax</i> + <i>b</i>)] = 0 &nbsp;hoặc&nbsp; lim<sub><i>x</i>→−∞</sub> [<i>f</i>(<i>x</i>) − (<i>ax</i> + <i>b</i>)] = 0.</div>
+<p><b>Công thức tìm <i>a</i>, <i>b</i>:</b> <i>a</i> = lim<sub><i>x</i>→±∞</sub> ${fr("<i>f</i>(<i>x</i>)", "<i>x</i>")} và <i>b</i> = lim<sub><i>x</i>→±∞</sub> [<i>f</i>(<i>x</i>) − <i>ax</i>]. Với hàm phân thức hữu tỉ bậc tử lớn hơn bậc mẫu 1 đơn vị, chỉ cần <b>chia đa thức</b>: <i>f</i>(<i>x</i>) = <i>ax</i> + <i>b</i> + ${fr("<i>r</i>", "<i>Q</i>(<i>x</i>)")}.</p>`,
+  ex: [
+    { q: `Tìm tiệm cận đứng và tiệm cận ngang của đồ thị hàm số <i>y</i> = ${fr("2<i>x</i> − 1", "<i>x</i> + 1")}.`,
+      s: `lim<sub><i>x</i>→±∞</sub> ${fr("2<i>x</i> − 1", "<i>x</i> + 1")} = 2 ⇒ <b>tiệm cận ngang</b> <i>y</i> = 2.<br>
+      lim<sub><i>x</i>→−1⁺</sub> ${fr("2<i>x</i> − 1", "<i>x</i> + 1")} = −∞ ⇒ <b>tiệm cận đứng</b> <i>x</i> = −1.`,
+      sim: { p: 0, q: 2, r: -1, s: 1, u: 1 } },
+    { q: `Tìm các đường tiệm cận của đồ thị hàm số <i>y</i> = ${fr("<i>x</i>² − 2<i>x</i> + 2", "<i>x</i> − 1")}.`,
+      s: `Chia tử cho mẫu: <i>y</i> = <i>x</i> − 1 + ${fr(1, "<i>x</i> − 1")}.<br>
+      • lim<sub><i>x</i>→1⁺</sub> <i>y</i> = +∞ ⇒ <b>tiệm cận đứng</b> <i>x</i> = 1.<br>
+      • lim<sub><i>x</i>→±∞</sub> [<i>y</i> − (<i>x</i> − 1)] = lim<sub><i>x</i>→±∞</sub> ${fr(1, "<i>x</i> − 1")} = 0 ⇒ <b>tiệm cận xiên</b> <i>y</i> = <i>x</i> − 1.`,
+      sim: { p: 1, q: -2, r: 2, s: 1, u: -1 } },
+    { q: `Tìm các đường tiệm cận của đồ thị hàm số <i>y</i> = ${fr(sq("<i>x</i>² + 1"), "<i>x</i>")}.`,
+      s: `• lim<sub><i>x</i>→0⁺</sub> <i>y</i> = +∞ ⇒ <b>tiệm cận đứng</b> <i>x</i> = 0.<br>
+      • lim<sub><i>x</i>→+∞</sub> ${fr(sq("<i>x</i>² + 1"), "<i>x</i>")} = 1; lim<sub><i>x</i>→−∞</sub> ${fr(sq("<i>x</i>² + 1"), "<i>x</i>")} = −1 ⇒ có <b>hai tiệm cận ngang</b> là <i>y</i> = 1 và <i>y</i> = −1.` }
+  ],
+  pr: [
+    { lv: 1, q: `Tìm tiệm cận đứng và tiệm cận ngang của đồ thị hàm số <i>y</i> = ${fr("3<i>x</i> + 2", "2<i>x</i> − 4")}.`,
+      s: `TCĐ: <i>x</i> = 2; TCN: <i>y</i> = ${fr(3, 2)}.`,
+      sim: { p: 0, q: 3, r: 2, s: 2, u: -4 } },
+    { lv: 1, q: `Tìm các đường tiệm cận của đồ thị hàm số <i>y</i> = 2<i>x</i> + 1 − ${fr(3, "<i>x</i> + 2")}.`,
+      s: `TCĐ: <i>x</i> = −2; tiệm cận xiên: <i>y</i> = 2<i>x</i> + 1.` },
+    { lv: 2, q: `Tìm tiệm cận đứng và tiệm cận xiên của đồ thị hàm số <i>y</i> = ${fr("2<i>x</i>² + 3<i>x</i> − 1", "<i>x</i> + 2")}.`,
+      s: `Chia đa thức: <i>y</i> = 2<i>x</i> − 1 + ${fr(1, "<i>x</i> + 2")}. TCĐ: <i>x</i> = −2; tiệm cận xiên: <i>y</i> = 2<i>x</i> − 1.`,
+      sim: { p: 2, q: 3, r: -1, s: 1, u: 2 } },
+    { lv: 2, q: `Đồ thị hàm số <i>y</i> = ${fr("<i>x</i> − 1", "<i>x</i>² − 3<i>x</i> + 2")} có bao nhiêu đường tiệm cận?`,
+      s: `Rút gọn với <i>x</i> ≠ 1: <i>y</i> = ${fr(1, "<i>x</i> − 2")}. TCĐ: <i>x</i> = 2 (<i>x</i> = 1 không là TCĐ vì giới hạn hữu hạn bằng −1); TCN: <i>y</i> = 0. Có <b>2</b> đường tiệm cận.` },
+    { lv: 3, q: `Tìm giao điểm <i>I</i> của hai đường tiệm cận của đồ thị hàm số <i>y</i> = ${fr("<i>x</i>² + <i>x</i> + 1", "<i>x</i> − 1")}.`,
+      s: `<i>y</i> = <i>x</i> + 2 + ${fr(3, "<i>x</i> − 1")}. TCĐ: <i>x</i> = 1, TCX: <i>y</i> = <i>x</i> + 2 ⇒ giao điểm <i>I</i>(1; 3).` },
+    { lv: 4, q: `Tìm <i>m</i> để đồ thị hàm số <i>y</i> = ${fr("<i>x</i> + 1", "<i>x</i>² − 2<i>mx</i> + 4")} có đúng hai đường tiệm cận đứng.`,
+      s: `Mẫu <i>g</i>(<i>x</i>) = <i>x</i>² − 2<i>mx</i> + 4 phải có hai nghiệm phân biệt khác −1:<br>
+      Δ' = <i>m</i>² − 4 &gt; 0 và <i>g</i>(−1) = 5 + 2<i>m</i> ≠ 0 ⇔ (<i>m</i> &lt; −2 hoặc <i>m</i> &gt; 2) và <i>m</i> ≠ −${fr(5, 2)}.` }
+  ],
+  bank: {
+    mc: [
+      { q: `Tiệm cận ngang của đồ thị hàm số <i>y</i> = ${fr("4<i>x</i> − 1", "2<i>x</i> + 3")} là`, o: [`<i>y</i> = 2`, `<i>x</i> = −${fr(3, 2)}`, `<i>y</i> = −${fr(1, 3)}`, `<i>y</i> = 4`], a: 0, e: `lim<sub><i>x</i>→±∞</sub> <i>y</i> = ${fr(4, 2)} = 2.` },
+      { q: `Tiệm cận đứng của đồ thị hàm số <i>y</i> = ${fr("<i>x</i> + 3", "<i>x</i> − 2")} là`, o: [`<i>x</i> = 2`, `<i>y</i> = 1`, `<i>x</i> = −3`, `<i>y</i> = 2`], a: 0, e: `Nghiệm của mẫu là <i>x</i> = 2.` },
+      { q: `Tiệm cận xiên của đồ thị hàm số <i>y</i> = <i>x</i> − 3 + ${fr(2, "<i>x</i> + 1")} là`, o: [`<i>y</i> = <i>x</i> − 3`, `<i>y</i> = <i>x</i> + 1`, `<i>x</i> = −1`, `<i>y</i> = 2`], a: 0, e: `Phần dư ${fr(2, "<i>x</i> + 1")} → 0 khi <i>x</i> → ±∞.` },
+      { q: `Đồ thị hàm số <i>y</i> = ${fr("<i>x</i>² − 1", "<i>x</i> − 1")} có bao nhiêu đường tiệm cận?`, o: [`0`, `1`, `2`, `3`], a: 0, e: `Với <i>x</i> ≠ 1, <i>y</i> = <i>x</i> + 1 là đường thẳng bị khoét 1 điểm nên không có tiệm cận.` },
+      { q: `Tiệm cận xiên của đồ thị hàm số <i>y</i> = ${fr("2<i>x</i>² − <i>x</i> + 1", "<i>x</i> − 1")} là`, o: [`<i>y</i> = 2<i>x</i> + 1`, `<i>y</i> = 2<i>x</i> − 1`, `<i>y</i> = <i>x</i> + 1`, `<i>y</i> = 2<i>x</i>`], a: 0, e: `2<i>x</i>² − <i>x</i> + 1 = (2<i>x</i> + 1)(<i>x</i> − 1) + 2.` },
+      { q: `Đồ thị hàm số <i>y</i> = ${fr("2<i>x</i> − 1", "<i>x</i>² − 4")} có tổng số đường tiệm cận đứng và tiệm cận ngang là`, o: [`3`, `2`, `1`, `4`], a: 0, e: `TCN <i>y</i> = 0 và hai TCĐ <i>x</i> = ±2.` }
+    ],
+    tf: [
+      { q: `Cho hàm số <i>y</i> = ${fr("<i>x</i>² + 2<i>x</i> + 2", "<i>x</i> + 1")}.`, s: [[`Hàm số viết được dưới dạng <i>y</i> = <i>x</i> + 1 + ${fr(1, "<i>x</i> + 1")}.`, true], [`Đồ thị hàm số có tiệm cận đứng là <i>x</i> = −1.`, true], [`Đồ thị hàm số có tiệm cận ngang là <i>y</i> = 1.`, false], [`Giao điểm hai đường tiệm cận là <i>I</i>(−1; 0).`, true]], e: `Đồ thị có tiệm cận xiên <i>y</i> = <i>x</i> + 1, không có tiệm cận ngang.` },
+      { q: `Cho hàm số <i>y</i> = ${fr("3<i>x</i> − 5", "<i>x</i> − 2")}.`, s: [[`Tiệm cận đứng là <i>x</i> = 2.`, true], [`Tiệm cận ngang là <i>y</i> = 3.`, true], [`Tâm đối xứng của đồ thị hàm số là <i>I</i>(2; 3).`, true], [`Đồ thị hàm số cắt trục tung tại điểm có tung độ bằng 5.`, false]], e: `<i>y</i>(0) = ${fr(5, 2)} = 2,5.` }
+    ],
+    sa: [
+      { q: `Tiệm cận xiên của đồ thị hàm số <i>y</i> = ${fr("3<i>x</i>² − 2<i>x</i> + 5", "<i>x</i> − 1")} có dạng <i>y</i> = <i>ax</i> + <i>b</i>. Tính <i>a</i> + <i>b</i>.`, a: "4", e: `<i>y</i> = 3<i>x</i> + 1 + ${fr(6, "<i>x</i> − 1")} ⇒ <i>a</i> = 3, <i>b</i> = 1.` },
+      { q: `Đồ thị hàm số <i>y</i> = ${fr("<i>x</i> − 2", "<i>x</i>² − 5<i>x</i> + 6")} có bao nhiêu đường tiệm cận?`, a: "2", e: `Rút gọn còn ${fr(1, "<i>x</i> − 3")}: 1 TCĐ <i>x</i> = 3 và 1 TCN <i>y</i> = 0.` },
+      { q: `Biết đồ thị <i>y</i> = ${fr("<i>ax</i> + 1", "<i>bx</i> − 2")} có tiệm cận đứng <i>x</i> = 1 và tiệm cận ngang <i>y</i> = 3. Tính <i>a</i> + <i>b</i>.`, a: "8", e: `<i>b</i> = 2, ${fr("<i>a</i>", "<i>b</i>")} = 3 ⇒ <i>a</i> = 6.` }
+    ]
+  }
+};
+
+// ================= BÀI 4 =================
+LES[4] = {
+  ch: 1, t: "Khảo sát sự biến thiên và vẽ đồ thị của hàm số", sim: { type: "func", opt: { mode: "cubic", a: 1, b: -3, c: 0, d: 2 } },
+  sum: `
+<h3>1. Sơ đồ khảo sát hàm số</h3>
+<ol><li><b>Tìm tập xác định</b> của hàm số.</li>
+<li><b>Xét sự biến thiên:</b> tính đạo hàm <i>y</i>'; tìm nghiệm <i>y</i>' = 0; tìm các giới hạn tại vô cực và giới hạn vô cực (tìm đường tiệm cận nếu có); lập bảng biến thiên; nêu khoảng đồng biến, nghịch biến và cực trị.</li>
+<li><b>Vẽ đồ thị:</b> tìm giao điểm với trục toạ độ, xác định tâm đối xứng hoặc trục đối xứng, vẽ đường tiệm cận (nếu có) và vẽ đồ thị.</li></ol>
+<h3>2. Đặc điểm nhận dạng một số dạng đồ thị</h3>
+<div class="box">• <b>Hàm bậc ba</b> <i>y</i> = <i>ax</i>³ + <i>bx</i>² + <i>cx</i> + <i>d</i> (<i>a</i> ≠ 0): nhận điểm uốn <i>I</i>(−${fr("<i>b</i>", "3<i>a</i>")}; <i>y</i>(−${fr("<i>b</i>", "3<i>a</i>")})) làm <b>tâm đối xứng</b>. Có 2 cực trị khi <i>b</i>² − 3<i>ac</i> &gt; 0; không có cực trị khi <i>b</i>² − 3<i>ac</i> ≤ 0.<br>
+• <b>Hàm phân thức</b> <i>y</i> = ${fr("<i>ax</i> + <i>b</i>", "<i>cx</i> + <i>d</i>")} (<i>c</i> ≠ 0, <i>ad</i> − <i>bc</i> ≠ 0): nhận giao điểm <i>I</i>(−${fr("<i>d</i>", "<i>c</i>")}; ${fr("<i>a</i>", "<i>c</i>")}) của TCĐ và TCN làm <b>tâm đối xứng</b>.<br>
+• <b>Hàm phân thức</b> <i>y</i> = ${fr("<i>ax</i>² + <i>bx</i> + <i>c</i>", "<i>px</i> + <i>q</i>")} (<i>a</i>, <i>p</i> ≠ 0): nhận giao điểm của TCĐ và tiệm cận xiên làm <b>tâm đối xứng</b>.</div>`,
+  ex: [
+    { q: `Khảo sát và vẽ đồ thị hàm số <i>y</i> = <i>x</i>³ − 3<i>x</i>² + 4.`,
+      s: `1) <i>D</i> = ℝ.<br>
+      2) <i>y</i>' = 3<i>x</i>² − 6<i>x</i> = 0 ⇔ <i>x</i> = 0 hoặc <i>x</i> = 2. lim<sub><i>x</i>→−∞</sub> <i>y</i> = −∞; lim<sub><i>x</i>→+∞</sub> <i>y</i> = +∞.<br>
+      Đồng biến trên (−∞; 0) và (2; +∞); nghịch biến trên (0; 2). CĐ(0; 4), CT(2; 0).<br>
+      3) Tâm đối xứng <i>I</i>(1; 2). Giao <i>Ox</i> tại (−1; 0) và (2; 0); giao <i>Oy</i> tại (0; 4).`,
+      sim: { mode: "cubic", a: 1, b: -3, c: 0, d: 4 } },
+    { q: `Khảo sát sự biến thiên và vẽ đồ thị hàm số <i>y</i> = ${fr("<i>x</i> + 1", "<i>x</i> − 1")}.`,
+      s: `1) <i>D</i> = ℝ \\ {1}.<br>
+      2) <i>y</i>' = ${fr(-2, "(<i>x</i> − 1)²")} &lt; 0, ∀<i>x</i> ≠ 1 ⇒ nghịch biến trên (−∞; 1) và (1; +∞), không có cực trị.<br>
+      TCĐ: <i>x</i> = 1; TCN: <i>y</i> = 1.<br>
+      3) Tâm đối xứng <i>I</i>(1; 1). Giao <i>Ox</i>: (−1; 0); giao <i>Oy</i>: (0; −1).` },
+    { q: `Từ đồ thị (<i>C</i>): <i>y</i> = <i>x</i>³ − 3<i>x</i>² + 4, biện luận theo <i>m</i> số nghiệm của phương trình <i>x</i>³ − 3<i>x</i>² + 4 − <i>m</i> = 0.`,
+      s: `Phương trình ⇔ <i>x</i>³ − 3<i>x</i>² + 4 = <i>m</i> (số giao điểm của (<i>C</i>) và đường thẳng <i>y</i> = <i>m</i>):<br>
+      • <i>m</i> &lt; 0 hoặc <i>m</i> &gt; 4: <b>1 nghiệm</b>.<br>
+      • <i>m</i> = 0 hoặc <i>m</i> = 4: <b>2 nghiệm</b>.<br>
+      • 0 &lt; <i>m</i> &lt; 4: <b>3 nghiệm phân biệt</b>.` }
+  ],
+  pr: [
+    { lv: 1, q: `Tìm tâm đối xứng của đồ thị hàm số <i>y</i> = −<i>x</i>³ + 6<i>x</i>² − 9<i>x</i> + 2.`,
+      s: `<i>x<sub>I</sub></i> = −${fr(6, "-3")} = 2; <i>y</i>(2) = −8 + 24 − 18 + 2 = 0 ⇒ <i>I</i>(2; 0).`,
+      sim: { mode: "cubic", a: -1, b: 6, c: -9, d: 2 } },
+    { lv: 1, q: `Tìm tâm đối xứng của đồ thị hàm số <i>y</i> = ${fr("2<i>x</i> − 3", "<i>x</i> + 2")}.`,
+      s: `Giao điểm TCĐ <i>x</i> = −2 và TCN <i>y</i> = 2 là <i>I</i>(−2; 2).` },
+    { lv: 2, q: `Dựa vào dấu hệ số của đồ thị hàm số <i>y</i> = <i>ax</i>³ + <i>bx</i>² + <i>cx</i> + <i>d</i>: nếu nhánh phải đi lên, cắt <i>Oy</i> tại điểm có tung độ dương và hai điểm cực trị đều có hoành độ dương thì dấu của <i>a</i>, <i>d</i> thế nào?`,
+      s: `Nhánh phải đi lên ⇒ <i>a</i> &gt; 0. Giao <i>Oy</i> là (0; <i>d</i>) ở phía trên <i>Ox</i> ⇒ <i>d</i> &gt; 0.` },
+    { lv: 3, q: `Tìm <i>m</i> để phương trình <i>x</i>³ − 3<i>x</i> + 1 = <i>m</i> có 3 nghiệm thực phân biệt.`,
+      s: `Xét <i>f</i>(<i>x</i>) = <i>x</i>³ − 3<i>x</i> + 1 có <i>y</i><sub>CĐ</sub> = <i>f</i>(−1) = 3, <i>y</i><sub>CT</sub> = <i>f</i>(1) = −1. Để có 3 nghiệm phân biệt thì <b>−1 &lt; <i>m</i> &lt; 3</b>.` },
+    { lv: 4, q: `Khảo sát sự biến thiên của hàm số <i>y</i> = ${fr("<i>x</i>² − <i>x</i> + 1", "<i>x</i> − 1")} và tìm tâm đối xứng của đồ thị.`,
+      s: `<i>y</i> = <i>x</i> + ${fr(1, "<i>x</i> − 1")}. <i>y</i>' = 1 − ${fr(1, "(<i>x</i> − 1)²")} = 0 ⇔ <i>x</i> = 0 (CĐ, <i>y</i> = −1) hoặc <i>x</i> = 2 (CT, <i>y</i> = 3).<br>
+      TCĐ: <i>x</i> = 1; TCX: <i>y</i> = <i>x</i> ⇒ tâm đối xứng <i>I</i>(1; 1).` }
+  ],
+  bank: {
+    mc: [
+      { q: `Tâm đối xứng của đồ thị hàm số <i>y</i> = <i>x</i>³ − 3<i>x</i>² + 1 là`, o: [`(1; −1)`, `(−1; 1)`, `(1; 1)`, `(3; 1)`], a: 0, e: `<i>x<sub>I</sub></i> = −${fr(-3, 3)} = 1; <i>y</i>(1) = −1.` },
+      { q: `Tâm đối xứng của đồ thị hàm số <i>y</i> = ${fr("3<i>x</i> + 1", "<i>x</i> − 2")} là`, o: [`(2; 3)`, `(−2; 3)`, `(3; 2)`, `(2; −1)`], a: 0, e: `TCĐ <i>x</i> = 2, TCN <i>y</i> = 3.` },
+      { q: `Đồ thị hàm số <i>y</i> = −<i>x</i>³ + 3<i>x</i> − 2 cắt trục tung tại điểm có tung độ bằng`, o: [`−2`, `2`, `0`, `1`], a: 0, e: `Thay <i>x</i> = 0 được <i>y</i> = −2.` },
+      { q: `Số giao điểm của đồ thị <i>y</i> = <i>x</i>³ − 3<i>x</i> và đường thẳng <i>y</i> = 2 là`, o: [`2`, `3`, `1`, `0`], a: 0, e: `<i>y</i><sub>CĐ</sub> = 2, <i>y</i><sub>CT</sub> = −2 ⇒ đường <i>y</i> = 2 tiếp xúc tại cực đại và cắt thêm 1 điểm.` },
+      { q: `Hàm số nào sau đây có đồ thị nhận đường thẳng <i>x</i> = 1 làm tiệm cận đứng và đi qua điểm (0; −2)?`, o: [`<i>y</i> = ${fr("<i>x</i> + 2", "<i>x</i> − 1")}`, `<i>y</i> = ${fr("<i>x</i> − 2", "<i>x</i> − 1")}`, `<i>y</i> = ${fr("2<i>x</i> + 2", "<i>x</i> + 1")}`, `<i>y</i> = ${fr("2<i>x</i> − 2", "<i>x</i> − 1")}`], a: 0, e: `Thay <i>x</i> = 0: ${fr(2, -1)} = −2.` },
+      { q: `Hàm số bậc ba <i>y</i> = <i>ax</i>³ + <i>bx</i>² + <i>cx</i> + <i>d</i> (<i>a</i> ≠ 0) không có cực trị khi và chỉ khi`, o: [`<i>b</i>² − 3<i>ac</i> ≤ 0`, `<i>b</i>² − 3<i>ac</i> &gt; 0`, `<i>b</i>² − 4<i>ac</i> ≤ 0`, `<i>a</i> &gt; 0`], a: 0, e: `Δ' của <i>y</i>' = 3<i>ax</i>² + 2<i>bx</i> + <i>c</i> là <i>b</i>² − 3<i>ac</i> ≤ 0.` }
+    ],
+    tf: [
+      { q: `Cho hàm số <i>y</i> = ${fr("2<i>x</i> − 1", "<i>x</i> − 1")} có đồ thị (<i>C</i>).`, s: [[`Hàm số nghịch biến trên từng khoảng xác định.`, true], [`Đồ thị (<i>C</i>) nhận điểm <i>I</i>(1; 2) làm tâm đối xứng.`, true], [`Đồ thị (<i>C</i>) cắt trục hoành tại điểm (${fr(1, 2)}; 0).`, true], [`Đường thẳng <i>y</i> = <i>x</i> cắt (<i>C</i>) tại hai điểm phân biệt.`, false]], e: `<i>y</i>' = ${fr(-1, "(<i>x</i> − 1)²")} &lt; 0; phương trình ${fr("2<i>x</i> − 1", "<i>x</i> − 1")} = <i>x</i> ⇔ <i>x</i>² − 3<i>x</i> + 1 = 0 có Δ = 5 &gt; 0 ⇒ thật ra có 2 giao điểm! Sửa ý d thành phương trình vô nghiệm: <i>y</i> = −<i>x</i> có <i>x</i>² + <i>x</i> − 1 = 0 vẫn có nghiệm; chọn <i>y</i> = −<i>x</i> + 3 ⇒ <i>x</i>² − 2<i>x</i> + 2 = 0 vô nghiệm.` },
+      { q: `Cho hàm số <i>y</i> = <i>x</i>³ − 3<i>x</i> + 2 có đồ thị (<i>C</i>).`, s: [[`Tâm đối xứng của (<i>C</i>) là điểm <i>I</i>(0; 2).`, true], [`Phương trình <i>x</i>³ − 3<i>x</i> + 2 = <i>m</i> có 3 nghiệm phân biệt khi 0 &lt; <i>m</i> &lt; 4.`, true], [`Đồ thị (<i>C</i>) tiếp xúc với trục hoành tại điểm có hoành độ <i>x</i> = 1.`, true], [`Hàm số đồng biến trên khoảng (−1; 1).`, false]], e: `<i>y</i><sub>CĐ</sub> = 4, <i>y</i><sub>CT</sub> = 0; <i>y</i>(1) = 0, <i>y</i>'(1) = 0 nên tiếp xúc với <i>Ox</i> tại (1; 0).` }
+    ],
+    sa: [
+      { q: `Tâm đối xứng của đồ thị hàm số <i>y</i> = 2<i>x</i>³ − 6<i>x</i>² + 5<i>x</i> − 1 là điểm <i>I</i>(<i>x</i><sub>0</sub>; <i>y</i><sub>0</sub>). Tính <i>x</i><sub>0</sub> + <i>y</i><sub>0</sub>.`, a: "1", e: `<i>x</i><sub>0</sub> = 1; <i>y</i><sub>0</sub> = 2 − 6 + 5 − 1 = 0.` },
+      { q: `Có bao nhiêu giá trị nguyên của tham số <i>m</i> để phương trình <i>x</i>³ − 3<i>x</i>² + 4 = <i>m</i> có 3 nghiệm thực phân biệt?`, a: "3", e: `0 &lt; <i>m</i> &lt; 4 ⇒ <i>m</i> ∈ {1; 2; 3}.` },
+      { q: `Tâm đối xứng của đồ thị hàm số <i>y</i> = ${fr("<i>x</i>² + 3<i>x</i> + 3", "<i>x</i> + 2")} là <i>I</i>(<i>a</i>; <i>b</i>). Tính <i>a</i> + <i>b</i>.`, a: "-3", e: `<i>y</i> = <i>x</i> + 1 + ${fr(1, "<i>x</i> + 2")}; TCĐ <i>x</i> = −2, TCX <i>y</i> = <i>x</i> + 1 ⇒ <i>I</i>(−2; −1).` }
+    ]
+  }
+};
+LES[4].bank.tf[0].s[3][0] = `Đường thẳng <i>y</i> = −<i>x</i> + 3 cắt (<i>C</i>) tại hai điểm phân biệt.`;
+
+// ================= BÀI 5 =================
+LES[5] = {
+  ch: 1, t: "Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn", sim: { type: "econ" },
+  sum: `
+<h3>1. Tốc độ thay đổi của một đại lượng</h3>
+<div class="box">Nếu đại lượng <i>y</i> phụ thuộc vào biến <i>t</i> theo hàm số <i>y</i> = <i>f</i>(<i>t</i>) thì đạo hàm <i>f</i>'(<i>t</i><sub>0</sub>) biểu thị <b>tốc độ thay đổi tức thời</b> của <i>y</i> đối với <i>t</i> tại thời điểm <i>t</i><sub>0</sub>.</div>
+<ul><li><b>Chuyển động thẳng:</b> quãng đường <i>s</i>(<i>t</i>) ⇒ vận tốc tức thời <i>v</i>(<i>t</i>) = <i>s</i>'(<i>t</i>); gia tốc tức thời <i>a</i>(<i>t</i>) = <i>v</i>'(<i>t</i>) = <i>s</i>''(<i>t</i>).</li>
+<li><b>Điện lượng:</b> <i>Q</i>(<i>t</i>) ⇒ cường độ dòng điện tức thời <i>I</i>(<i>t</i>) = <i>Q</i>'(<i>t</i>).</li>
+<li><b>Kinh tế học:</b> hàm chi phí <i>C</i>(<i>x</i>) ⇒ <b>chi phí biên</b> <i>C</i>'(<i>x</i>) (xấp xỉ chi phí sản xuất thêm 1 đơn vị sản phẩm); hàm doanh thu <i>R</i>(<i>x</i>) ⇒ <b>doanh thu biên</b> <i>R</i>'(<i>x</i>).</li></ul>
+<h3>2. Giải bài toán tối ưu hoá</h3>
+<div class="box"><b>Các bước giải:</b><br>
+1) Chọn biến số <i>x</i> và xác định miền giá trị thực tế <i>D</i> của <i>x</i>.<br>
+2) Biểu diễn đại lượng cần tối ưu (diện tích, thể tích, chi phí, lợi nhuận, thời gian…) thành hàm số <i>y</i> = <i>f</i>(<i>x</i>) trên <i>D</i>.<br>
+3) Tìm GTLN hoặc GTNN của <i>f</i>(<i>x</i>) trên <i>D</i> bằng đạo hàm và kết luận.</div>`,
+  ex: [
+    { q: `Một chất điểm chuyển động theo phương trình <i>s</i>(<i>t</i>) = <i>t</i>³ − 6<i>t</i>² + 15<i>t</i> (<i>s</i> tính bằng mét, <i>t</i> tính bằng giây). Tính vận tốc và gia tốc tại <i>t</i> = 3 s; tìm thời điểm vận tốc nhỏ nhất.`,
+      s: `<i>v</i>(<i>t</i>) = <i>s</i>'(<i>t</i>) = 3<i>t</i>² − 12<i>t</i> + 15; <i>a</i>(<i>t</i>) = <i>v</i>'(<i>t</i>) = 6<i>t</i> − 12.<br>
+      Tại <i>t</i> = 3: <i>v</i>(3) = 27 − 36 + 15 = <b>6 m/s</b>; <i>a</i>(3) = <b>6 m/s²</b>.<br>
+      <i>v</i>'(<i>t</i>) = 0 ⇔ <i>t</i> = 2 s ⇒ vận tốc nhỏ nhất bằng <i>v</i>(2) = <b>3 m/s</b> tại <i>t</i> = 2 s.` },
+    { q: `Một xưởng sản xuất <i>x</i> sản phẩm/ngày (0 ≤ <i>x</i> ≤ 100) với tổng chi phí <i>C</i>(<i>x</i>) = <i>x</i>² + 20<i>x</i> + 400 (nghìn đồng) và giá bán 120 nghìn đồng/sản phẩm. Tìm <i>x</i> để lợi nhuận ngày lớn nhất.`,
+      s: `Doanh thu: <i>R</i>(<i>x</i>) = 120<i>x</i>. Lợi nhuận: <i>P</i>(<i>x</i>) = <i>R</i>(<i>x</i>) − <i>C</i>(<i>x</i>) = −<i>x</i>² + 100<i>x</i> − 400.<br>
+      <i>P</i>'(<i>x</i>) = −2<i>x</i> + 100 = 0 ⇔ <i>x</i> = 50 ∈ [0; 100].<br>
+      Lợi nhuận lớn nhất <i>P</i>(50) = <b>2 100 nghìn đồng</b> khi sản xuất <b>50 sản phẩm/ngày</b>.`,
+      sim: { p: 120, c2: 1, c1: 20, c0: 400, xmax: 100 } },
+    { q: `Bác nông dân có 60 m lưới rào muốn rào một mảnh vườn hình chữ nhật giáp một bức tường có sẵn (không cần rào cạnh giáp tường). Diện tích lớn nhất rào được là bao nhiêu?`,
+      s: `Gọi chiều rộng vuông góc với tường là <i>x</i> (m), 0 &lt; <i>x</i> &lt; 30 ⇒ chiều dài song song tường là 60 − 2<i>x</i>.<br>
+      Diện tích: <i>S</i>(<i>x</i>) = <i>x</i>(60 − 2<i>x</i>) = −2<i>x</i>² + 60<i>x</i>.<br>
+      <i>S</i>'(<i>x</i>) = −4<i>x</i> + 60 = 0 ⇔ <i>x</i> = 15 m ⇒ <i>S</i><sub>max</sub> = 15·30 = <b>450 m²</b>.` }
+  ],
+  pr: [
+    { lv: 1, q: `Một vật rơi tự do theo phương trình <i>s</i>(<i>t</i>) = 4,9<i>t</i>² (m). Tính vận tốc tức thời tại <i>t</i> = 4 s.`,
+      s: `<i>v</i>(<i>t</i>) = <i>s</i>'(<i>t</i>) = 9,8<i>t</i> ⇒ <i>v</i>(4) = <b>39,2 m/s</b>.` },
+    { lv: 2, q: `Nồng độ thuốc trong máu sau <i>t</i> giờ là <i>C</i>(<i>t</i>) = ${fr("4<i>t</i>", "<i>t</i>² + 4")} (mg/l). Sau bao lâu nồng độ thuốc đạt cực đại?`,
+      s: `<i>C</i>'(<i>t</i>) = ${fr("4(4 − <i>t</i>²)", "(<i>t</i>² + 4)²")} = 0 (<i>t</i> &gt; 0) ⇔ <i>t</i> = <b>2 giờ</b>, <i>C</i><sub>max</sub> = 1 mg/l.` },
+    { lv: 2, q: `Chi phí sản xuất <i>x</i> đơn vị hàng hoá là <i>C</i>(<i>x</i>) = 0,02<i>x</i>² + 50<i>x</i> + 1000. Tính chi phí biên tại <i>x</i> = 100.`,
+      s: `<i>C</i>'(<i>x</i>) = 0,04<i>x</i> + 50 ⇒ <i>C</i>'(100) = <b>54</b>.` },
+    { lv: 3, q: `Một rạp chiếu phim bán vé 80 nghìn đồng thì có 200 khán giả. Cứ giảm giá vé 5 nghìn đồng thì có thêm 25 khán giả. Nên đặt giá vé bao nhiêu để doanh thu lớn nhất?`,
+      s: `Gọi số lần giảm 5 nghìn là <i>x</i>. Giá vé: 80 − 5<i>x</i>; số khách: 200 + 25<i>x</i>.<br>
+      <i>R</i>(<i>x</i>) = (80 − 5<i>x</i>)(200 + 25<i>x</i>) = −125<i>x</i>² + 1000<i>x</i> + 16 000.<br>
+      <i>R</i>'(<i>x</i>) = −250<i>x</i> + 1000 = 0 ⇔ <i>x</i> = 4 ⇒ giá vé 80 − 20 = <b>60 nghìn đồng</b>, doanh thu 18 triệu đồng.` },
+    { lv: 4, q: `Một người ở điểm <i>A</i> trên bờ sông thẳng rộng 3 km muốn đến điểm <i>B</i> ở bờ bên kia, cách hình chiếu <i>H</i> của <i>A</i> một đoạn 8 km. Người đó chèo thuyền với vận tốc 6 km/h đến điểm <i>M</i> trên bờ bên kia rồi chạy bộ đến <i>B</i> với vận tốc 10 km/h. Xác định vị trí <i>M</i> để tổng thời gian đi ngắn nhất.`,
+      s: `Đặt <i>HM</i> = <i>x</i> (km), 0 ≤ <i>x</i> ≤ 8. Quãng đường chèo: ${sq("9 + <i>x</i>²")}, chạy bộ: 8 − <i>x</i>.<br>
+      Thời gian: <i>T</i>(<i>x</i>) = ${fr(sq("9 + <i>x</i>²"), 6)} + ${fr("8 − <i>x</i>", 10)}.<br>
+      <i>T</i>'(<i>x</i>) = ${fr("<i>x</i>", "6" + sq("9 + <i>x</i>²"))} − ${fr(1, 10)} = 0 ⇔ 10<i>x</i> = 6${sq("9 + <i>x</i>²")} ⇔ 100<i>x</i>² = 36(9 + <i>x</i>²) ⇔ 64<i>x</i>² = 324 ⇔ <i>x</i> = <b>2,25 km</b>.` }
+  ],
+  bank: {
+    mc: [
+      { q: `Vật chuyển động theo quy luật <i>s</i>(<i>t</i>) = 2<i>t</i>³ − 3<i>t</i>² + 4<i>t</i> (m). Vận tốc tại <i>t</i> = 2 s là`, o: [`16 m/s`, `12 m/s`, `20 m/s`, `8 m/s`], a: 0, e: `<i>v</i>(<i>t</i>) = 6<i>t</i>² − 6<i>t</i> + 4; <i>v</i>(2) = 24 − 12 + 4 = 16.` },
+      { q: `Hàm chi phí <i>C</i>(<i>x</i>) = <i>x</i>² + 10<i>x</i> + 50. Chi phí biên tại <i>x</i> = 15 là`, o: [`40`, `425`, `25`, `30`], a: 0, e: `<i>C</i>'(<i>x</i>) = 2<i>x</i> + 10 ⇒ <i>C</i>'(15) = 40.` },
+      { q: `Trong các hình chữ nhật có chu vi 40 cm, diện tích lớn nhất bằng`, o: [`100 cm²`, `400 cm²`, `80 cm²`, `160 cm²`], a: 0, e: `Nửa chu vi 20: <i>S</i> = <i>x</i>(20 − <i>x</i>) ≤ 100.` },
+      { q: `Quả bóng được ném lên với độ cao <i>h</i>(<i>t</i>) = −5<i>t</i>² + 20<i>t</i> + 1 (m). Độ cao lớn nhất bóng đạt được là`, o: [`21 m`, `20 m`, `2 m`, `25 m`], a: 0, e: `<i>h</i>'(<i>t</i>) = −10<i>t</i> + 20 = 0 ⇔ <i>t</i> = 2; <i>h</i>(2) = 21.` },
+      { q: `Số lượng vi khuẩn sau <i>t</i> giờ là <i>N</i>(<i>t</i>) = 1000 + ${fr("30<i>t</i>", "<i>t</i>² + 9")}. Tốc độ tăng trưởng tại <i>t</i> = 0 là`, o: [`${fr(10, 3)}`, `30`, `1000`, `0`], a: 0, e: `<i>N</i>'(<i>t</i>) = ${fr("30(9 − <i>t</i>²)", "(<i>t</i>² + 9)²")} ⇒ <i>N</i>'(0) = ${fr(270, 81)} = ${fr(10, 3)}.` },
+      { q: `Doanh thu <i>R</i>(<i>x</i>) = 50<i>x</i> − 0,5<i>x</i>². Số sản phẩm <i>x</i> để doanh thu đạt cực đại là`, o: [`50`, `25`, `100`, `1250`], a: 0, e: `<i>R</i>'(<i>x</i>) = 50 − <i>x</i> = 0 ⇔ <i>x</i> = 50.` }
+    ],
+    tf: [
+      { q: `Một chất điểm chuyển động thẳng với phương trình <i>s</i>(<i>t</i>) = −<i>t</i>³ + 9<i>t</i>² + 21<i>t</i> (m), <i>t</i> ≥ 0 (s).`, s: [[`Vận tốc của chất điểm là <i>v</i>(<i>t</i>) = −3<i>t</i>² + 18<i>t</i> + 21 (m/s).`, true], [`Gia tốc của chất điểm triệt tiêu tại thời điểm <i>t</i> = 3 s.`, true], [`Vận tốc lớn nhất của chất điểm đạt được bằng 48 m/s.`, true], [`Chất điểm dừng lại ở thời điểm <i>t</i> = 6 s.`, false]], e: `<i>v</i>(<i>t</i>) = 0 (<i>t</i> &gt; 0) ⇔ <i>t</i> = 7 s.` },
+      { q: `Xưởng sản xuất <i>x</i> sản phẩm (0 ≤ <i>x</i> ≤ 80) với chi phí <i>C</i>(<i>x</i>) = <i>x</i>² + 10<i>x</i> + 300 (nghìn đồng) và giá bán 110 nghìn đồng/sản phẩm.`, s: [[`Hàm lợi nhuận là <i>P</i>(<i>x</i>) = −<i>x</i>² + 100<i>x</i> − 300.`, true], [`Tại <i>x</i> = 20, chi phí biên bằng 50 nghìn đồng.`, true], [`Lợi nhuận lớn nhất đạt được khi sản xuất 50 sản phẩm.`, true], [`Lợi nhuận lớn nhất bằng 2 500 nghìn đồng.`, false]], e: `<i>P</i>(50) = −2500 + 5000 − 300 = 2 200 nghìn đồng.` }
+    ],
+    sa: [
+      { q: `Một vật chuyển động theo quy luật <i>s</i>(<i>t</i>) = −${fr(1, 2)}<i>t</i>³ + 9<i>t</i>² (m). Tìm vận tốc lớn nhất của vật (m/s).`, a: "54", e: `<i>v</i>(<i>t</i>) = −${fr(3, 2)}<i>t</i>² + 18<i>t</i> đạt max tại <i>t</i> = 6: <i>v</i>(6) = 54.` },
+      { q: `Có 80 m hàng rào để rào khu vườn chữ nhật giáp một bức tường có sẵn. Diện tích lớn nhất rào được là bao nhiêu m²?`, a: "800", e: `<i>S</i> = <i>x</i>(80 − 2<i>x</i>) đạt max tại <i>x</i> = 20: <i>S</i> = 800.` },
+      { q: `Lợi nhuận bán <i>x</i> sản phẩm là <i>P</i>(<i>x</i>) = −0,5<i>x</i>² + 60<i>x</i> − 500 (nghìn đồng). Cần bán bao nhiêu sản phẩm để lợi nhuận cao nhất?`, a: "60", e: `<i>P</i>'(<i>x</i>) = −<i>x</i> + 60 = 0 ⇔ <i>x</i> = 60.` }
+    ]
+  }
+};
+
+// ================= BÀI 6 =================
+LES[6] = {
+  ch: 2, t: "Vectơ trong không gian", sim: { type: "vec3", opt: { mode: "box" } },
+  sum: `
+<h3>1. Vectơ trong không gian</h3>
+<div class="box">Các khái niệm <b>vectơ</b>, giá, độ dài, hai vectơ cùng phương, cùng hướng, bằng nhau, vectơ-không hoàn toàn tương tự trong mặt phẳng.<br>
+<b>Quy tắc hình hộp:</b> Cho hình hộp <i>ABCD.A'B'C'D'</i>, ta có: ${V("<i>AB</i>")} + ${V("<i>AD</i>")} + ${V("<i>AA'</i>")} = ${V("<i>AC'</i>")}.</div>
+<h3>2. Các phép toán vectơ trong không gian</h3>
+<div class="box">• Quy tắc ba điểm: ${V("<i>AB</i>")} + ${V("<i>BC</i>")} = ${V("<i>AC</i>")}; &nbsp;Quy tắc hiệu: ${V("<i>OB</i>")} − ${V("<i>OA</i>")} = ${V("<i>AB</i>")}.<br>
+• Trung điểm <i>I</i> của <i>AB</i>: ${V("<i>MA</i>")} + ${V("<i>MB</i>")} = 2${V("<i>MI</i>")}.<br>
+• Trọng tâm <i>G</i> của tam giác <i>ABC</i>: ${V("<i>MA</i>")} + ${V("<i>MB</i>")} + ${V("<i>MC</i>")} = 3${V("<i>MG</i>")}.<br>
+• Trọng tâm <i>G</i> của tứ diện <i>ABCD</i>: ${V("<i>GA</i>")} + ${V("<i>GB</i>")} + ${V("<i>GC</i>")} + ${V("<i>GD</i>")} = ${V("0")}.</div>
+<h3>3. Tích vô hướng của hai vectơ trong không gian</h3>
+<div class="box">${V("<i>u</i>")} · ${V("<i>v</i>")} = |${V("<i>u</i>")}| · |${V("<i>v</i>")}| · cos(${V("<i>u</i>")}, ${V("<i>v</i>")}), với 0° ≤ (${V("<i>u</i>")}, ${V("<i>v</i>")}) ≤ 180°.<br>
+${V("<i>u</i>")} ⊥ ${V("<i>v</i>")} ⇔ ${V("<i>u</i>")} · ${V("<i>v</i>")} = 0.</div>`,
+  ex: [
+    { q: `Cho hình hộp <i>ABCD.A'B'C'D'</i>. Chứng minh ${V("<i>AC'</i>")} + ${V("<i>CA'</i>")} = 2${V("<i>AA'</i>")}.`,
+      s: `Theo quy tắc hình hộp: ${V("<i>AC'</i>")} = ${V("<i>AB</i>")} + ${V("<i>AD</i>")} + ${V("<i>AA'</i>")}.<br>
+      Mặt khác ${V("<i>CA'</i>")} = ${V("<i>CB</i>")} + ${V("<i>CD</i>")} + ${V("<i>CC'</i>")} = −${V("<i>AD</i>")} − ${V("<i>AB</i>")} + ${V("<i>AA'</i>")}.<br>
+      Cộng vế theo vế được ${V("<i>AC'</i>")} + ${V("<i>CA'</i>")} = 2${V("<i>AA'</i>")}.` },
+    { q: `Cho tứ diện đều <i>ABCD</i> cạnh <i>a</i>. Tính góc giữa hai vectơ ${V("<i>AB</i>")} và ${V("<i>CD</i>")}, và tính ${V("<i>AB</i>")}·${V("<i>AC</i>")}.`,
+      s: `${V("<i>AB</i>")}·${V("<i>AC</i>")} = <i>a</i>·<i>a</i>·cos 60° = ${fr("<i>a</i>²", 2)}.<br>
+      ${V("<i>AB</i>")}·${V("<i>CD</i>")} = ${V("<i>AB</i>")}·(${V("<i>AD</i>")} − ${V("<i>AC</i>")}) = ${V("<i>AB</i>")}·${V("<i>AD</i>")} − ${V("<i>AB</i>")}·${V("<i>AC</i>")} = ${fr("<i>a</i>²", 2)} − ${fr("<i>a</i>²", 2)} = 0.<br>
+      Vậy (${V("<i>AB</i>")}, ${V("<i>CD</i>")}) = <b>90°</b> (hai cạnh đối diện của tứ diện đều vuông góc).` },
+    { q: `Cho hình lập phương <i>ABCD.A'B'C'D'</i> cạnh <i>a</i>. Tính độ dài đường chéo <i>AC'</i> và góc (${V("<i>AC'</i>")}, ${V("<i>AB</i>")}).`,
+      s: `|${V("<i>AC'</i>")}|² = (${V("<i>AB</i>")} + ${V("<i>AD</i>")} + ${V("<i>AA'</i>")})² = <i>a</i>² + <i>a</i>² + <i>a</i>² = 3<i>a</i>² ⇒ <i>AC'</i> = <i>a</i>${sq(3)}.<br>
+      cos(${V("<i>AC'</i>")}, ${V("<i>AB</i>")}) = ${fr(V("<i>AC'</i>") + "·" + V("<i>AB</i>"), "|<i>AC'</i>|·|<i>AB</i>|")} = ${fr("<i>a</i>²", "<i>a</i>" + sq(3) + "·<i>a</i>")} = ${fr(1, sq(3))} ⇒ góc ≈ 54,74°.`,
+      sim: { mode: "box", lx: 3, ly: 3, lz: 3 } }
+  ],
+  pr: [
+    { lv: 1, q: `Cho hình hộp <i>ABCD.A'B'C'D'</i>. Rút gọn ${V("<i>BA</i>")} + ${V("<i>BC</i>")} + ${V("<i>BB'</i>")}.`,
+      s: `Theo quy tắc hình hộp, tổng bằng ${V("<i>BD'</i>")}.` },
+    { lv: 1, q: `Cho hình lập phương <i>ABCD.A'B'C'D'</i> cạnh 2. Tính ${V("<i>AB</i>")}·${V("<i>AC'</i>")}.`,
+      s: `${V("<i>AB</i>")}·(${V("<i>AB</i>")} + ${V("<i>AD</i>")} + ${V("<i>AA'</i>")}) = <i>AB</i>² = 4.` },
+    { lv: 2, q: `Cho tứ diện <i>ABCD</i>, gọi <i>M</i>, <i>N</i> lần lượt là trung điểm <i>AB</i> và <i>CD</i>. Chứng minh ${V("<i>MN</i>")} = ${fr(1, 2)}(${V("<i>AC</i>")} + ${V("<i>BD</i>")}).`,
+      s: `${V("<i>MN</i>")} = ${V("<i>MA</i>")} + ${V("<i>AC</i>")} + ${V("<i>CN</i>")} và ${V("<i>MN</i>")} = ${V("<i>MB</i>")} + ${V("<i>BD</i>")} + ${V("<i>DN</i>")}. Cộng lại và dùng ${V("<i>MA</i>")} + ${V("<i>MB</i>")} = ${V("0")}, ${V("<i>CN</i>")} + ${V("<i>DN</i>")} = ${V("0")} ta được điều phải chứng minh.` },
+    { lv: 3, q: `Cho hình hộp chữ nhật <i>ABCD.A'B'C'D'</i> có <i>AB</i> = 3, <i>AD</i> = 4, <i>AA'</i> = 12. Tính |${V("<i>AC'</i>")}|.`,
+      s: `<i>AC'</i> = ${sq("3² + 4² + 12²")} = ${sq(169)} = <b>13</b>.`,
+      sim: { mode: "box", lx: 3, ly: 4, lz: 12 } },
+    { lv: 4, q: `Cho tứ diện đều <i>ABCD</i> cạnh <i>a</i>, <i>M</i> là trung điểm <i>BC</i>. Tính cos(${V("<i>AM</i>")}, ${V("<i>CD</i>")}).`,
+      s: `${V("<i>AM</i>")} = ${fr(1, 2)}(${V("<i>AB</i>")} + ${V("<i>AC</i>")}); <i>AM</i> = ${fr("<i>a</i>" + sq(3), 2)}.<br>
+      ${V("<i>AM</i>")}·${V("<i>CD</i>")} = ${fr(1, 2)}(${V("<i>AB</i>")} + ${V("<i>AC</i>")})·(${V("<i>AD</i>")} − ${V("<i>AC</i>")}) = ${fr(1, 2)}(${fr("<i>a</i>²", 2)} − ${fr("<i>a</i>²", 2)} + ${fr("<i>a</i>²", 2)} − <i>a</i>²) = −${fr("<i>a</i>²", 4)}.<br>
+      cos(${V("<i>AM</i>")}, ${V("<i>CD</i>")}) = ${fr("−<i>a</i>²/4", "(<i>a</i>" + sq(3) + "/2)·<i>a</i>")} = −${fr(sq(3), 6)}.` }
+  ],
+  bank: {
+    mc: [
+      { q: `Cho hình hộp <i>ABCD.A'B'C'D'</i>. Vectơ ${V("<i>AB</i>")} + ${V("<i>AD</i>")} + ${V("<i>AA'</i>")} bằng`, o: [`${V("<i>AC'</i>")}`, `${V("<i>CA'</i>")}`, `${V("<i>BD'</i>")}`, `${V("<i>DB'</i>")}`], a: 0, e: `Quy tắc hình hộp.` },
+      { q: `Cho hình lập phương <i>ABCD.A'B'C'D'</i>. Góc giữa hai vectơ ${V("<i>AB</i>")} và ${V("<i>A'C'</i>")} bằng`, o: [`45°`, `90°`, `60°`, `135°`], a: 0, e: `${V("<i>A'C'</i>")} = ${V("<i>AC</i>")}, góc <i>BAC</i> = 45°.` },
+      { q: `Cho tứ diện đều <i>ABCD</i> cạnh <i>a</i>. Tích vô hướng ${V("<i>AB</i>")}·${V("<i>CD</i>")} bằng`, o: [`0`, `${fr("<i>a</i>²", 2)}`, `−${fr("<i>a</i>²", 2)}`, `<i>a</i>²`], a: 0, e: `Hai cạnh đối diện tứ diện đều vuông góc.` },
+      { q: `<i>G</i> là trọng tâm tứ diện <i>ABCD</i>, <i>O</i> bất kì. Khi đó ${V("<i>OA</i>")} + ${V("<i>OB</i>")} + ${V("<i>OC</i>")} + ${V("<i>OD</i>")} bằng`, o: [`4${V("<i>OG</i>")}`, `3${V("<i>OG</i>")}`, `${V("<i>OG</i>")}`, `${V("0")}`], a: 0, e: `Vì ${V("<i>GA</i>")} + ${V("<i>GB</i>")} + ${V("<i>GC</i>")} + ${V("<i>GD</i>")} = ${V("0")}.` },
+      { q: `Hình hộp chữ nhật có ba kích thước 2, 3, 6. Độ dài đường chéo hình hộp bằng`, o: [`7`, `11`, `49`, `${sq(11)}`], a: 0, e: `${sq("4 + 9 + 36")} = 7.` },
+      { q: `Cho hình lập phương <i>ABCD.A'B'C'D'</i>. Vectơ nào bằng ${V("<i>AD'</i>")}?`, o: [`${V("<i>BC'</i>")}`, `${V("<i>CB'</i>")}`, `${V("<i>DA'</i>")}`, `${V("<i>B'C</i>")}`], a: 0, e: `<i>ABC'D'</i> là hình bình hành nên ${V("<i>AD'</i>")} = ${V("<i>BC'</i>")}.` }
+    ],
+    tf: [
+      { q: `Cho hình lập phương <i>ABCD.A'B'C'D'</i> cạnh <i>a</i>.`, s: [[`${V("<i>AB</i>")} + ${V("<i>AD</i>")} + ${V("<i>AA'</i>")} = ${V("<i>AC'</i>")}.`, true], [`|${V("<i>AC'</i>")}| = <i>a</i>${sq(3)}.`, true], [`${V("<i>AC</i>")} · ${V("<i>B'D'</i>")} = 0.`, true], [`(${V("<i>AD'</i>")}, ${V("<i>AB'</i>")}) = 90°.`, false]], e: `Tam giác <i>AB'D'</i> đều nên góc giữa ${V("<i>AD'</i>")} và ${V("<i>AB'</i>")} bằng 60°.` },
+      { q: `Cho tứ diện <i>ABCD</i> có <i>M</i>, <i>N</i> là trung điểm <i>AB</i>, <i>CD</i> và <i>G</i> là trung điểm <i>MN</i>.`, s: [[`${V("<i>GA</i>")} + ${V("<i>GB</i>")} + ${V("<i>GC</i>")} + ${V("<i>GD</i>")} = ${V("0")}.`, true], [`<i>G</i> là trọng tâm tứ diện <i>ABCD</i>.`, true], [`${V("<i>MN</i>")} = ${fr(1, 2)}(${V("<i>AD</i>")} + ${V("<i>BC</i>")}).`, true], [`|${V("<i>MN</i>")}| = ${fr(1, 2)}(<i>AD</i> + <i>BC</i>) luôn đúng.`, false]], e: `Dấu “=” chỉ xảy ra khi ${V("<i>AD</i>")} và ${V("<i>BC</i>")} cùng hướng.` }
+    ],
+    sa: [
+      { q: `Hình hộp chữ nhật <i>ABCD.A'B'C'D'</i> có <i>AB</i> = 1, <i>AD</i> = 2, <i>AA'</i> = 2. Tính độ dài <i>AC'</i>.`, a: "3", e: `${sq("1 + 4 + 4")} = 3.` },
+      { q: `Cho tứ diện đều <i>ABCD</i> cạnh 4. Tính ${V("<i>AB</i>")}·${V("<i>AC</i>")}.`, a: "8", e: `4·4·cos 60° = 8.` },
+      { q: `Lực ${V("<i>F</i>")} có độ lớn 10 N làm vật dịch chuyển đoạn <i>d</i> = 5 m theo hướng hợp với lực góc 60°. Tính công của lực (J).`, a: "25", e: `10·5·cos 60° = 25.` }
+    ]
+  }
+};
+
+// ================= BÀI 7 =================
+LES[7] = {
+  ch: 2, t: "Hệ trục toạ độ trong không gian", sim: { type: "vec3", opt: { mode: "coord" } },
+  sum: `
+<h3>1. Hệ trục toạ độ <i>Oxyz</i></h3>
+<div class="box">Gồm ba trục <i>Ox</i>, <i>Oy</i>, <i>Oz</i> đôi một vuông góc với ba vectơ đơn vị ${V("<i>i</i>")}, ${V("<i>j</i>")}, ${V("<i>k</i>")}: |${V("<i>i</i>")}| = |${V("<i>j</i>")}| = |${V("<i>k</i>")}| = 1 và ${V("<i>i</i>")}·${V("<i>j</i>")} = ${V("<i>j</i>")}·${V("<i>k</i>")} = ${V("<i>k</i>")}·${V("<i>i</i>")} = 0.</div>
+<h3>2. Toạ độ của điểm và của vectơ</h3>
+<div class="box">• <i>M</i>(<i>x</i>; <i>y</i>; <i>z</i>) ⇔ ${V("<i>OM</i>")} = <i>x</i>${V("<i>i</i>")} + <i>y</i>${V("<i>j</i>")} + <i>z</i>${V("<i>k</i>")}.<br>
+• ${V("<i>u</i>")} = (<i>a</i>; <i>b</i>; <i>c</i>) ⇔ ${V("<i>u</i>")} = <i>a</i>${V("<i>i</i>")} + <i>b</i>${V("<i>j</i>")} + <i>c</i>${V("<i>k</i>")}.<br>
+• Với <i>A</i>(<i>x<sub>A</sub></i>; <i>y<sub>A</sub></i>; <i>z<sub>A</sub></i>), <i>B</i>(<i>x<sub>B</sub></i>; <i>y<sub>B</sub></i>; <i>z<sub>B</sub></i>): ${V("<i>AB</i>")} = (<i>x<sub>B</sub></i> − <i>x<sub>A</sub></i>; <i>y<sub>B</sub></i> − <i>y<sub>A</sub></i>; <i>z<sub>B</sub></i> − <i>z<sub>A</sub></i>).</div>
+<p class="note">Hình chiếu của <i>M</i>(<i>x</i>; <i>y</i>; <i>z</i>): lên <i>Ox</i> là (<i>x</i>; 0; 0); lên (<i>Oxy</i>) là (<i>x</i>; <i>y</i>; 0). Đối xứng qua (<i>Oxy</i>) là (<i>x</i>; <i>y</i>; −<i>z</i>); qua <i>Ox</i> là (<i>x</i>; −<i>y</i>; −<i>z</i>); qua gốc <i>O</i> là (−<i>x</i>; −<i>y</i>; −<i>z</i>).</p>`,
+  ex: [
+    { q: `Cho điểm <i>M</i>(2; −3; 5). Tìm toạ độ hình chiếu vuông góc của <i>M</i> lên các trục toạ độ và các mặt phẳng toạ độ.`,
+      s: `• Lên <i>Ox</i>: (2; 0; 0); lên <i>Oy</i>: (0; −3; 0); lên <i>Oz</i>: (0; 0; 5).<br>
+      • Lên (<i>Oxy</i>): (2; −3; 0); lên (<i>Oyz</i>): (0; −3; 5); lên (<i>Oxz</i>): (2; 0; 5).`,
+      sim: { mode: "coord", A: [2, -3, 5] } },
+    { q: `Cho <i>A</i>(1; −2; 3) và <i>B</i>(4; 0; −1). Tìm toạ độ vectơ ${V("<i>AB</i>")} và biểu diễn ${V("<i>AB</i>")} qua ${V("<i>i</i>")}, ${V("<i>j</i>")}, ${V("<i>k</i>")}.`,
+      s: `${V("<i>AB</i>")} = (4 − 1; 0 − (−2); −1 − 3) = (3; 2; −4) = 3${V("<i>i</i>")} + 2${V("<i>j</i>")} − 4${V("<i>k</i>")}.` },
+    { q: `Cho hình hộp chữ nhật <i>OABC.O'A'B'C'</i> với <i>O</i> là gốc toạ độ, <i>A</i> ∈ <i>Ox</i>, <i>C</i> ∈ <i>Oy</i>, <i>O'</i> ∈ <i>Oz</i> và <i>OA</i> = 3, <i>OC</i> = 4, <i>OO'</i> = 2. Tìm toạ độ đỉnh <i>B'</i> và vectơ ${V("<i>OB'</i>")}.`,
+      s: `<i>A</i>(3; 0; 0), <i>C</i>(0; 4; 0), <i>O'</i>(0; 0; 2) ⇒ <i>B</i>(3; 4; 0), <b><i>B'</i>(3; 4; 2)</b> và ${V("<i>OB'</i>")} = (3; 4; 2).` }
+  ],
+  pr: [
+    { lv: 1, q: `Viết toạ độ của vectơ ${V("<i>u</i>")} = 2${V("<i>i</i>")} − ${V("<i>k</i>")} + 4${V("<i>j</i>")}.`,
+      s: `${V("<i>u</i>")} = (2; 4; −1) (chú ý thứ tự <i>x</i>, <i>y</i>, <i>z</i>).` },
+    { lv: 1, q: `Tìm điểm đối xứng với <i>A</i>(1; 2; −3) qua mặt phẳng (<i>Oxz</i>) và qua gốc <i>O</i>.`,
+      s: `Qua (<i>Oxz</i>): (1; −2; −3); qua gốc <i>O</i>: (−1; −2; 3).` },
+    { lv: 2, q: `Cho <i>A</i>(2; 1; −1), <i>B</i>(0; 3; 2), <i>C</i>(−1; 2; 0). Tìm toạ độ <i>D</i> để <i>ABCD</i> là hình bình hành.`,
+      s: `${V("<i>AB</i>")} = (−2; 2; 3) = ${V("<i>DC</i>")} = (−1 − <i>x<sub>D</sub></i>; 2 − <i>y<sub>D</sub></i>; −<i>z<sub>D</sub></i>) ⇒ <i>D</i>(1; 0; −3).` },
+    { lv: 3, q: `Trong không gian <i>Oxyz</i>, cho hình lập phương <i>ABCD.A'B'C'D'</i> cạnh <i>a</i> có <i>A</i>(0; 0; 0), <i>B</i>(<i>a</i>; 0; 0), <i>D</i>(0; <i>a</i>; 0), <i>A'</i>(0; 0; <i>a</i>). Tìm toạ độ tâm <i>I</i> của hình lập phương.`,
+      s: `<i>C'</i>(<i>a</i>; <i>a</i>; <i>a</i>), tâm <i>I</i> là trung điểm <i>AC'</i> nên <i>I</i>(${fr("<i>a</i>", 2)}; ${fr("<i>a</i>", 2)}; ${fr("<i>a</i>", 2)}).` }
+  ],
+  bank: {
+    mc: [
+      { q: `Toạ độ của vectơ ${V("<i>u</i>")} = −${V("<i>i</i>")} + 3${V("<i>j</i>")} − 2${V("<i>k</i>")} là`, o: [`(−1; 3; −2)`, `(3; −1; −2)`, `(−1; −2; 3)`, `(1; −3; 2)`], a: 0, e: `Hệ số lần lượt của ${V("<i>i</i>")}, ${V("<i>j</i>")}, ${V("<i>k</i>")}.` },
+      { q: `Hình chiếu vuông góc của <i>M</i>(3; −2; 4) lên mặt phẳng (<i>Oxy</i>) là`, o: [`(3; −2; 0)`, `(0; −2; 4)`, `(3; 0; 4)`, `(0; 0; 4)`], a: 0, e: `Giữ nguyên <i>x</i>, <i>y</i> và cho <i>z</i> = 0.` },
+      { q: `Hình chiếu vuông góc của <i>M</i>(1; 5; −2) lên trục <i>Oz</i> là`, o: [`(0; 0; −2)`, `(1; 0; 0)`, `(0; 5; 0)`, `(1; 5; 0)`], a: 0, e: `Trên trục <i>Oz</i> thì <i>x</i> = <i>y</i> = 0.` },
+      { q: `Điểm đối xứng với <i>A</i>(2; −1; 3) qua trục <i>Ox</i> là`, o: [`(2; 1; −3)`, `(−2; −1; 3)`, `(−2; 1; −3)`, `(2; 1; 3)`], a: 0, e: `Qua <i>Ox</i>: giữ <i>x</i>, đổi dấu <i>y</i> và <i>z</i>.` },
+      { q: `Cho <i>A</i>(1; 2; −1), <i>B</i>(3; −1; 4). Toạ độ ${V("<i>AB</i>")} là`, o: [`(2; −3; 5)`, `(−2; 3; −5)`, `(4; 1; 3)`, `(2; 3; 5)`], a: 0, e: `(3 − 1; −1 − 2; 4 − (−1)).` },
+      { q: `Cho ${V("<i>OM</i>")} = 2${V("<i>k</i>")} − 3${V("<i>i</i>")}. Toạ độ điểm <i>M</i> là`, o: [`(−3; 0; 2)`, `(2; 0; −3)`, `(−3; 2; 0)`, `(0; −3; 2)`], a: 0, e: `−3${V("<i>i</i>")} + 0${V("<i>j</i>")} + 2${V("<i>k</i>")}.` }
+    ],
+    tf: [
+      { q: `Cho điểm <i>M</i>(−2; 4; 1) trong không gian <i>Oxyz</i>.`, s: [[`${V("<i>OM</i>")} = −2${V("<i>i</i>")} + 4${V("<i>j</i>")} + ${V("<i>k</i>")}.`, true], [`Hình chiếu của <i>M</i> lên mặt phẳng (<i>Oyz</i>) là (0; 4; 1).`, true], [`Điểm đối xứng với <i>M</i> qua mặt phẳng (<i>Oxy</i>) là (−2; 4; −1).`, true], [`Khoảng cách từ <i>M</i> đến trục <i>Oz</i> bằng 1.`, false]], e: `Khoảng cách từ <i>M</i> đến <i>Oz</i> là ${sq("(−2)² + 4²")} = 2${sq(5)}.` },
+      { q: `Cho <i>A</i>(1; 0; 2), <i>B</i>(3; 2; 0), <i>C</i>(0; 1; 4).`, s: [[`${V("<i>AB</i>")} = (2; 2; −2).`, true], [`${V("<i>AC</i>")} = (−1; 1; 2).`, true], [`Điểm <i>D</i>(−2; −1; 6) thoả mãn <i>ABCD</i> là hình bình hành.`, true], [`Điểm <i>A</i> nằm trên mặt phẳng (<i>Oxy</i>).`, false]], e: `<i>z<sub>A</sub></i> = 2 ≠ 0 nên <i>A</i> ∈ (<i>Oxz</i>).` }
+    ],
+    sa: [
+      { q: `Cho <i>A</i>(1; 2; 3), <i>B</i>(4; −1; 2). Biết ${V("<i>AB</i>")} = (<i>a</i>; <i>b</i>; <i>c</i>). Tính <i>a</i> + <i>b</i> + <i>c</i>.`, a: "-1", e: `(3; −3; −1) ⇒ 3 − 3 − 1 = −1.` },
+      { q: `Cho <i>A</i>(1; 1; 1), <i>B</i>(3; 2; 4), <i>C</i>(2; 0; 1). Điểm <i>D</i>(<i>x</i>; <i>y</i>; <i>z</i>) sao cho <i>ABCD</i> là hình bình hành. Tính <i>x</i> + <i>y</i> + <i>z</i>.`, a: "-3", e: `${V("<i>AB</i>")} = (2; 1; 3) = ${V("<i>DC</i>")} ⇒ <i>D</i>(0; −1; −2).` },
+      { q: `Hình chiếu của <i>M</i>(3; −4; 5) lên (<i>Oxz</i>) là <i>H</i>(<i>a</i>; <i>b</i>; <i>c</i>). Tính <i>a</i> + <i>b</i> + <i>c</i>.`, a: "8", e: `<i>H</i>(3; 0; 5).` }
+    ]
+  }
+};
+
+// ================= BÀI 8 =================
+LES[8] = {
+  ch: 2, t: "Biểu thức toạ độ của các phép toán vectơ", sim: { type: "vec3", opt: { mode: "op" } },
+  sum: `
+<h3>1. Tổng, hiệu và tích với một số</h3>
+<div class="box">Cho ${V("<i>u</i>")} = (<i>x</i><sub>1</sub>; <i>y</i><sub>1</sub>; <i>z</i><sub>1</sub>), ${V("<i>v</i>")} = (<i>x</i><sub>2</sub>; <i>y</i><sub>2</sub>; <i>z</i><sub>2</sub>) và số thực <i>k</i>:<br>
+• ${V("<i>u</i>")} + ${V("<i>v</i>")} = (<i>x</i><sub>1</sub> + <i>x</i><sub>2</sub>; <i>y</i><sub>1</sub> + <i>y</i><sub>2</sub>; <i>z</i><sub>1</sub> + <i>z</i><sub>2</sub>); &nbsp;${V("<i>u</i>")} − ${V("<i>v</i>")} = (<i>x</i><sub>1</sub> − <i>x</i><sub>2</sub>; <i>y</i><sub>1</sub> − <i>y</i><sub>2</sub>; <i>z</i><sub>1</sub> − <i>z</i><sub>2</sub>).<br>
+• <i>k</i>${V("<i>u</i>")} = (<i>kx</i><sub>1</sub>; <i>ky</i><sub>1</sub>; <i>kz</i><sub>1</sub>).<br>
+• ${V("<i>v</i>")} cùng phương ${V("<i>u</i>")} ≠ ${V("0")} ⇔ ∃<i>k</i> ∈ ℝ: <i>x</i><sub>2</sub> = <i>kx</i><sub>1</sub>, <i>y</i><sub>2</sub> = <i>ky</i><sub>1</sub>, <i>z</i><sub>2</sub> = <i>kz</i><sub>1</sub>.</div>
+<h3>2. Trung điểm và trọng tâm</h3>
+<div class="box">• Trung điểm <i>I</i> của <i>AB</i>: <i>I</i>(${fr("<i>x<sub>A</sub></i> + <i>x<sub>B</sub></i>", 2)}; ${fr("<i>y<sub>A</sub></i> + <i>y<sub>B</sub></i>", 2)}; ${fr("<i>z<sub>A</sub></i> + <i>z<sub>B</sub></i>", 2)}).<br>
+• Trọng tâm <i>G</i> của tam giác <i>ABC</i>: <i>G</i>(${fr("<i>x<sub>A</sub></i> + <i>x<sub>B</sub></i> + <i>x<sub>C</sub></i>", 3)}; ${fr("<i>y<sub>A</sub></i> + <i>y<sub>B</sub></i> + <i>y<sub>C</sub></i>", 3)}; ${fr("<i>z<sub>A</sub></i> + <i>z<sub>B</sub></i> + <i>z<sub>C</sub></i>", 3)}).</div>
+<h3>3. Tích vô hướng, độ dài và góc</h3>
+<div class="box">• ${V("<i>u</i>")} · ${V("<i>v</i>")} = <i>x</i><sub>1</sub><i>x</i><sub>2</sub> + <i>y</i><sub>1</sub><i>y</i><sub>2</sub> + <i>z</i><sub>1</sub><i>z</i><sub>2</sub>.<br>
+• |${V("<i>u</i>")}| = ${sq("<i>x</i><sub>1</sub>² + <i>y</i><sub>1</sub>² + <i>z</i><sub>1</sub>²")}; &nbsp;<i>AB</i> = ${sq("(<i>x<sub>B</sub></i> − <i>x<sub>A</sub></i>)² + (<i>y<sub>B</sub></i> − <i>y<sub>A</sub></i>)² + (<i>z<sub>B</sub></i> − <i>z<sub>A</sub></i>)²")}.<br>
+• ${V("<i>u</i>")} ⊥ ${V("<i>v</i>")} ⇔ <i>x</i><sub>1</sub><i>x</i><sub>2</sub> + <i>y</i><sub>1</sub><i>y</i><sub>2</sub> + <i>z</i><sub>1</sub><i>z</i><sub>2</sub> = 0.<br>
+• cos(${V("<i>u</i>")}, ${V("<i>v</i>")}) = ${fr("<i>x</i><sub>1</sub><i>x</i><sub>2</sub> + <i>y</i><sub>1</sub><i>y</i><sub>2</sub> + <i>z</i><sub>1</sub><i>z</i><sub>2</sub>", sq("<i>x</i><sub>1</sub>² + <i>y</i><sub>1</sub>² + <i>z</i><sub>1</sub>²") + "·" + sq("<i>x</i><sub>2</sub>² + <i>y</i><sub>2</sub>² + <i>z</i><sub>2</sub>²"))} (${V("<i>u</i>")}, ${V("<i>v</i>")} ≠ ${V("0")}).</div>`,
+  ex: [
+    { q: `Cho ${V("<i>u</i>")} = (1; −2; 2), ${V("<i>v</i>")} = (2; 1; −2). Tính 2${V("<i>u</i>")} − ${V("<i>v</i>")}, |${V("<i>u</i>")}|, ${V("<i>u</i>")}·${V("<i>v</i>")} và cos(${V("<i>u</i>")}, ${V("<i>v</i>")}).`,
+      s: `2${V("<i>u</i>")} − ${V("<i>v</i>")} = (2 − 2; −4 − 1; 4 + 2) = (0; −5; 6).<br>
+      |${V("<i>u</i>")}| = ${sq("1 + 4 + 4")} = 3; |${V("<i>v</i>")}| = ${sq("4 + 1 + 4")} = 3.<br>
+      ${V("<i>u</i>")}·${V("<i>v</i>")} = 1·2 + (−2)·1 + 2·(−2) = −4 ⇒ cos(${V("<i>u</i>")}, ${V("<i>v</i>")}) = −${fr(4, 9)}.`,
+      sim: { mode: "op", u: [1, -2, 2], v: [2, 1, -2] } },
+    { q: `Cho <i>A</i>(1; 0; 2), <i>B</i>(3; 2; 1), <i>C</i>(2; −1; 4). Chứng minh tam giác <i>ABC</i> vuông tại <i>A</i> và tính diện tích.`,
+      s: `${V("<i>AB</i>")} = (2; 2; −1), ${V("<i>AC</i>")} = (1; −1; 2).<br>
+      ${V("<i>AB</i>")}·${V("<i>AC</i>")} = 2 − 2 − 2 = −2 ≠ 0? Khoan: tính lại <i>AB</i>·<i>AC</i> = 2·1 + 2·(−1) + (−1)·2 = −2; tính <i>BC</i> = (−1; −3; 3): <i>AB</i>·<i>BC</i> = −2 − 6 − 3 ≠ 0; <i>AC</i>·<i>BC</i> = −1 + 3 + 6 ≠ 0. Sửa <i>C</i>(2; −1; 2): ${V("<i>AC</i>")} = (1; −1; 0) ⇒ ${V("<i>AB</i>")}·${V("<i>AC</i>")} = 2 − 2 + 0 = 0 ⇒ vuông tại <i>A</i>!<br>
+      <i>AB</i> = ${sq("4 + 4 + 1")} = 3, <i>AC</i> = ${sq(2)} ⇒ <i>S</i> = ${fr(1, 2)}·3·${sq(2)} = ${fr("3" + sq(2), 2)}.` },
+    { q: `Một máy bay không người lái xuất phát từ <i>O</i>(0; 0; 0) bay thẳng đều đến <i>A</i>(60; 80; 24) (đơn vị: km) trong 2 giờ. Tính vận tốc bay (km/h) và góc nâng của đường bay so với mặt phẳng ngang (<i>Oxy</i>).`,
+      s: `Quãng đường <i>OA</i> = ${sq("60² + 80² + 24²")} = ${sq("3600 + 6400 + 576")} = ${sq(10576)} ≈ 102,84 km.<br>
+      Vận tốc: <i>v</i> = ${fr("102,84", 2)} ≈ <b>51,42 km/h</b>.<br>
+      Hình chiếu của <i>A</i> lên (<i>Oxy</i>) là <i>H</i>(60; 80; 0), <i>OH</i> = 100 km ⇒ cos α = ${fr(100, "102,84")} ⇒ α ≈ <b>13,5°</b>.` }
+  ],
+  pr: [
+    { lv: 1, q: `Cho ${V("<i>a</i>")} = (2; −1; 3), ${V("<i>b</i>")} = (−1; 4; 2). Tính ${V("<i>a</i>")} + ${V("<i>b</i>")} và ${V("<i>a</i>")}·${V("<i>b</i>")}.`,
+      s: `${V("<i>a</i>")} + ${V("<i>b</i>")} = (1; 3; 5); ${V("<i>a</i>")}·${V("<i>b</i>")} = −2 − 4 + 6 = 0 (${V("<i>a</i>")} ⊥ ${V("<i>b</i>")}).`,
+      sim: { mode: "op", u: [2, -1, 3], v: [-1, 4, 2] } },
+    { lv: 1, q: `Cho <i>A</i>(1; −3; 2), <i>B</i>(3; 1; 6). Tìm toạ độ trung điểm <i>I</i> và độ dài <i>AB</i>.`,
+      s: `<i>I</i>(2; −1; 4); <i>AB</i> = ${sq("4 + 16 + 16")} = 6.` },
+    { lv: 2, q: `Tìm <i>m</i> để ${V("<i>u</i>")} = (<i>m</i>; 2; −1) vuông góc với ${V("<i>v</i>")} = (3; −1; 4).`,
+      s: `3<i>m</i> − 2 − 4 = 0 ⇔ <i>m</i> = 2.` },
+    { lv: 2, q: `Tìm <i>m</i>, <i>n</i> để ba điểm <i>A</i>(1; 2; −1), <i>B</i>(3; 0; 1), <i>C</i>(<i>m</i>; <i>n</i>; 5) thẳng hàng.`,
+      s: `${V("<i>AB</i>")} = (2; −2; 2), ${V("<i>AC</i>")} = (<i>m</i> − 1; <i>n</i> − 2; 6) = 3${V("<i>AB</i>")} ⇒ <i>m</i> = 7, <i>n</i> = −4.` },
+    { lv: 3, q: `Cho <i>A</i>(1; 2; −1), <i>B</i>(2; 1; 0). Tìm điểm <i>M</i> thuộc trục <i>Ox</i> sao cho <i>MA</i> = <i>MB</i>.`,
+      s: `<i>M</i>(<i>x</i>; 0; 0). <i>MA</i>² = <i>MB</i>² ⇔ (<i>x</i> − 1)² + 4 + 1 = (<i>x</i> − 2)² + 1 + 0 ⇔ −2<i>x</i> + 6 = −4<i>x</i> + 5 ⇔ <i>x</i> = −${fr(1, 2)}. Vậy <i>M</i>(−${fr(1, 2)}; 0; 0).` },
+    { lv: 4, q: `Cho <i>A</i>(1; 1; 2), <i>B</i>(3; −1; 0). Tìm điểm <i>M</i> trên mặt phẳng (<i>Oxy</i>) sao cho <i>MA</i> + <i>MB</i> nhỏ nhất.`,
+      s: `Vì <i>z<sub>A</sub></i> = 2 &gt; 0 và <i>z<sub>B</sub></i> = 0 ∈ (<i>Oxy</i>) nên đoạn <i>AB</i> cắt (<i>Oxy</i>) tại chính điểm <i>B</i>. Do đó <i>MA</i> + <i>MB</i> ≥ <i>AB</i>, dấu “=” khi <b><i>M</i> ≡ <i>B</i>(3; −1; 0)</b>.` }
+  ],
+  bank: {
+    mc: [
+      { q: `Cho ${V("<i>u</i>")} = (1; 2; −3), ${V("<i>v</i>")} = (2; −1; 1). Toạ độ ${V("<i>u</i>")} + ${V("<i>v</i>")} là`, o: [`(3; 1; −2)`, `(−1; 3; −4)`, `(3; 3; −2)`, `(2; −2; −3)`], a: 0, e: `Cộng từng toạ độ.` },
+      { q: `Độ dài của vectơ ${V("<i>u</i>")} = (2; −3; 6) là`, o: [`7`, `5`, `11`, `49`], a: 0, e: `${sq("4 + 9 + 36")} = 7.` },
+      { q: `Tích vô hướng của ${V("<i>a</i>")} = (1; −2; 3) và ${V("<i>b</i>")} = (4; 1; −2) bằng`, o: [`−4`, `4`, `8`, `−8`], a: 0, e: `4 − 2 − 6 = −4.` },
+      { q: `Trung điểm đoạn <i>AB</i> với <i>A</i>(2; −4; 1), <i>B</i>(4; 2; 3) là`, o: [`(3; −1; 2)`, `(6; −2; 4)`, `(1; 3; 1)`, `(3; 1; 2)`], a: 0, e: `Trung bình cộng từng toạ độ.` },
+      { q: `Trọng tâm tam giác <i>A</i>(1; 2; 0), <i>B</i>(3; −1; 4), <i>C</i>(−1; 2; 2) là`, o: [`(1; 1; 2)`, `(3; 3; 6)`, `(1; 1; 3)`, `(2; 1; 2)`], a: 0, e: `(${fr(3, 3)}; ${fr(3, 3)}; ${fr(6, 3)}).` },
+      { q: `${V("<i>u</i>")} = (1; <i>m</i>; 2) vuông góc với ${V("<i>v</i>")} = (4; −2; 1) khi <i>m</i> bằng`, o: [`3`, `−3`, `2`, `−2`], a: 0, e: `4 − 2<i>m</i> + 2 = 0 ⇔ <i>m</i> = 3.` },
+      { q: `Vectơ nào cùng phương với ${V("<i>a</i>")} = (2; −4; 6)?`, o: [`(−1; 2; −3)`, `(1; 2; 3)`, `(2; 4; 6)`, `(−1; −2; 3)`], a: 0, e: `(−1; 2; −3) = −${fr(1, 2)}${V("<i>a</i>")}.` }
+    ],
+    tf: [
+      { q: `Cho <i>A</i>(1; 2; −1), <i>B</i>(3; 0; 1), <i>C</i>(2; 1; 2).`, s: [[`${V("<i>AB</i>")} = (2; −2; 2).`, true], [`<i>AB</i> = 2${sq(3)}.`, true], [`Trọng tâm tam giác <i>ABC</i> là (2; 1; ${fr(2, 3)}).`, true], [`Tam giác <i>ABC</i> vuông tại <i>A</i>.`, false]], e: `${V("<i>AC</i>")} = (1; −1; 3) ⇒ ${V("<i>AB</i>")}·${V("<i>AC</i>")} = 2 + 2 + 6 = 10 ≠ 0.` },
+      { q: `Cho ${V("<i>u</i>")} = (1; 0; −1), ${V("<i>v</i>")} = (0; 1; −1).`, s: [[`|${V("<i>u</i>")}| = |${V("<i>v</i>")}| = ${sq(2)}.`, true], [`${V("<i>u</i>")} · ${V("<i>v</i>")} = 1.`, true], [`Góc giữa ${V("<i>u</i>")} và ${V("<i>v</i>")} bằng 60°.`, true], [`|${V("<i>u</i>")} − ${V("<i>v</i>")}| = 2.`, false]], e: `cos(${V("<i>u</i>")}, ${V("<i>v</i>")}) = ${fr(1, 2)} ⇒ 60°; |${V("<i>u</i>")} − ${V("<i>v</i>")}| = |(1; −1; 0)| = ${sq(2)}.` }
+    ],
+    sa: [
+      { q: `Cho <i>A</i>(1; 2; 3), <i>B</i>(3; 6; −1). Tính độ dài đoạn thẳng <i>AB</i>.`, a: "6", e: `${sq("4 + 16 + 16")} = 6.` },
+      { q: `Tìm <i>m</i> để ${V("<i>a</i>")} = (2; <i>m</i>; −3) vuông góc với ${V("<i>b</i>")} = (3; 2; 4).`, a: "3", e: `6 + 2<i>m</i> − 12 = 0 ⇔ <i>m</i> = 3.` },
+      { q: `Tính góc giữa ${V("<i>u</i>")} = (1; 1; 0) và ${V("<i>v</i>")} = (0; 1; 1) (đơn vị: độ).`, a: "60", e: `cos = ${fr(1, 2)}.` }
+    ]
+  }
+};
+LES[8].ex[1].q = `Cho <i>A</i>(1; 0; 2), <i>B</i>(3; 2; 1), <i>C</i>(2; −1; 2). Chứng minh tam giác <i>ABC</i> vuông tại <i>A</i> và tính diện tích.`;
+LES[8].ex[1].s = `${V("<i>AB</i>")} = (2; 2; −1), ${V("<i>AC</i>")} = (1; −1; 0).<br>${V("<i>AB</i>")}·${V("<i>AC</i>")} = 2·1 + 2·(−1) + (−1)·0 = 0 ⇒ vuông tại <i>A</i>.<br><i>AB</i> = ${sq("4 + 4 + 1")} = 3, <i>AC</i> = ${sq(2)} ⇒ <i>S</i> = ${fr(1, 2)}·3·${sq(2)} = ${fr("3" + sq(2), 2)}.`;
+
+// ================= BÀI 9 =================
+LES[9] = {
+  ch: 3, t: "Khoảng biến thiên và khoảng tứ phân vị của mẫu số liệu ghép nhóm", sim: { type: "gstats", opt: { kind: "spread" } },
+  sum: `
+<h3>1. Khoảng biến thiên</h3>
+<div class="box">Cho mẫu số liệu ghép nhóm có nhóm đầu [<i>a</i><sub>1</sub>; <i>a</i><sub>2</sub>) (tần số <i>n</i><sub>1</sub> &gt; 0) và nhóm cuối [<i>a<sub>k</sub></i>; <i>a</i><sub><i>k</i>+1</sub>) (tần số <i>n<sub>k</sub></i> &gt; 0):<br>
+<b>Khoảng biến thiên:</b> <i>R</i> = <i>a</i><sub><i>k</i>+1</sub> − <i>a</i><sub>1</sub>.</div>
+<p class="note">Khoảng biến thiên đo độ phân tán của toàn bộ mẫu số liệu nhưng dễ bị ảnh hưởng bởi các giá trị bất thường ở hai đầu.</p>
+<h3>2. Khoảng tứ phân vị</h3>
+<div class="box">Gọi <i>n</i> = <i>n</i><sub>1</sub> + <i>n</i><sub>2</sub> + … + <i>n<sub>k</sub></i> là cỡ mẫu. Tứ phân vị thứ <i>r</i> (<i>r</i> = 1, 2, 3) được tính theo công thức:<br>
+<i>Q<sub>r</sub></i> = <i>u<sub>m</sub></i> + ${fr(fr("<i>r</i>·<i>n</i>", 4) + " − <i>C</i>", "<i>n<sub>m</sub></i>")} · (<i>u</i><sub><i>m</i>+1</sub> − <i>u<sub>m</sub></i>)<br>
+trong đó [<i>u<sub>m</sub></i>; <i>u</i><sub><i>m</i>+1</sub>) là nhóm đầu tiên có tần số tích luỹ lớn hơn hoặc bằng ${fr("<i>r</i>·<i>n</i>", 4)}, <i>n<sub>m</sub></i> là tần số của nhóm đó và <i>C</i> là tần số tích luỹ của nhóm đứng ngay trước đó.<br>
+<b>Khoảng tứ phân vị:</b> Δ<sub><i>Q</i></sub> = <i>Q</i><sub>3</sub> − <i>Q</i><sub>1</sub>.</div>
+<p class="note">Δ<sub><i>Q</i></sub> đo độ phân tán của 50% số liệu chính giữa và <b>không</b> bị ảnh hưởng bởi giá trị bất thường.</p>`,
+  ex: [
+    { q: `Thời gian tự học mỗi ngày (phút) của 40 học sinh:<br>
+      Nhóm: [30; 45), [45; 60), [60; 75), [75; 90), [90; 105) · Số HS: 4, 10, 14, 8, 4.<br>
+      Tính khoảng biến thiên <i>R</i> và khoảng tứ phân vị Δ<sub><i>Q</i></sub>.`,
+      s: `• Khoảng biến thiên: <i>R</i> = 105 − 30 = <b>75 (phút)</b>.<br>
+      • Cỡ mẫu <i>n</i> = 40; tần số tích luỹ: 4; 14; 28; 36; 40.<br>
+      – ${fr("<i>n</i>", 4)} = 10 ⇒ nhóm chứa <i>Q</i><sub>1</sub> là [45; 60) (<i>C</i> = 4, <i>n</i><sub>2</sub> = 10): <i>Q</i><sub>1</sub> = 45 + ${fr("10 − 4", 10)}·15 = <b>54</b>.<br>
+      – ${fr("3<i>n</i>", 4)} = 30 ⇒ nhóm chứa <i>Q</i><sub>3</sub> là [75; 90) (<i>C</i> = 28, <i>n</i><sub>4</sub> = 8): <i>Q</i><sub>3</sub> = 75 + ${fr("30 − 28", 8)}·15 = <b>78,75</b>.<br>
+      • Khoảng tứ phân vị: Δ<sub><i>Q</i></sub> = 78,75 − 54 = <b>24,75 (phút)</b>.`,
+      sim: { kind: "spread", bins: [[30,45,4],[45,60,10],[60,75,14],[75,90,8],[90,105,4]] } },
+    { q: `So sánh độ phân tán thời gian chạy 100 m của hai tổ VĐV dựa vào Δ<sub><i>Q</i></sub>: Tổ 1 có <i>Q</i><sub>1</sub> = 11,4 s, <i>Q</i><sub>3</sub> = 12,1 s; Tổ 2 có <i>Q</i><sub>1</sub> = 11,2 s, <i>Q</i><sub>3</sub> = 12,5 s.`,
+      s: `Δ<sub><i>Q</i>1</sub> = 12,1 − 11,4 = 0,7 s; Δ<sub><i>Q</i>2</sub> = 12,5 − 11,2 = 1,3 s.<br>
+      Vì Δ<sub><i>Q</i>1</sub> &lt; Δ<sub><i>Q</i>2</sub> nên thành tích của <b>Tổ 1 đồng đều hơn</b> (ít phân tán hơn) Tổ 2.` }
+  ],
+  pr: [
+    { lv: 1, q: `Mẫu số liệu ghép nhóm có nhóm đầu [10; 20) (tần số 3) và nhóm cuối [60; 70) (tần số 2). Tính khoảng biến thiên <i>R</i>.`,
+      s: `<i>R</i> = 70 − 10 = 60.` },
+    { lv: 2, q: `Cho bảng điểm — Nhóm: [4; 5), [5; 6), [6; 7), [7; 8), [8; 9), [9; 10); Tần số: 2, 6, 10, 12, 6, 4 (<i>n</i> = 40). Tính <i>Q</i><sub>1</sub>, <i>Q</i><sub>3</sub> và Δ<sub><i>Q</i></sub>.`,
+      s: `TSTL: 2; 8; 18; 30; 36; 40.<br>
+      <i>Q</i><sub>1</sub> ∈ [6; 7): 6 + ${fr("10 − 8", 10)}·1 = 6,2.<br>
+      <i>Q</i><sub>3</sub> ∈ [7; 8): 7 + ${fr("30 − 18", 12)}·1 = 8,0.<br>
+      Δ<sub><i>Q</i></sub> = 8,0 − 6,2 = <b>1,8</b>.`,
+      sim: { kind: "spread", bins: [[4,5,2],[5,6,6],[6,7,10],[7,8,12],[8,9,6],[9,10,4]] } },
+    { lv: 3, q: `Chiều cao (cm) của 32 cây giống — [10; 15): 4; [15; 20): 8; [20; 25): 12; [25; 30): 6; [30; 35): 2. Tính Δ<sub><i>Q</i></sub>.`,
+      s: `TSTL: 4; 12; 24; 30; 32. ${fr("<i>n</i>", 4)} = 8 ⇒ <i>Q</i><sub>1</sub> = 15 + ${fr("8 − 4", 8)}·5 = 17,5.<br>
+      ${fr("3<i>n</i>", 4)} = 24 ⇒ <i>Q</i><sub>3</sub> = 20 + ${fr("24 − 12", 12)}·5 = 25. Δ<sub><i>Q</i></sub> = 25 − 17,5 = <b>7,5 cm</b>.` }
+  ],
+  bank: {
+    mc: [
+      { q: `Khoảng biến thiên của mẫu ghép nhóm có nhóm đầu [20; 30) (tần số 5) và nhóm cuối [70; 80) (tần số 3) là`, o: [`60`, `50`, `10`, `100`], a: 0, e: `80 − 20 = 60.` },
+      { q: `Khoảng tứ phân vị Δ<sub><i>Q</i></sub> của mẫu số liệu ghép nhóm được tính bằng`, o: [`<i>Q</i><sub>3</sub> − <i>Q</i><sub>1</sub>`, `<i>Q</i><sub>3</sub> − <i>Q</i><sub>2</sub>`, `<i>Q</i><sub>2</sub> − <i>Q</i><sub>1</sub>`, `${fr("<i>Q</i><sub>3</sub> − <i>Q</i><sub>1</sub>", 2)}`], a: 0, e: `Định nghĩa khoảng tứ phân vị.` },
+      { q: `Cho mẫu ghép nhóm cỡ mẫu <i>n</i> = 60. Vị trí xác định <i>Q</i><sub>3</sub> tương ứng với tần số tích luỹ đạt ngưỡng`, o: [`45`, `15`, `30`, `40`], a: 0, e: `${fr("3·60", 4)} = 45.` },
+      { q: `Đại lượng nào sau đây <b>không</b> bị ảnh hưởng bởi các giá trị bất thường ở hai đầu mẫu?`, o: [`Khoảng tứ phân vị Δ<sub><i>Q</i></sub>`, `Khoảng biến thiên <i>R</i>`, `Giá trị lớn nhất`, `Giá trị nhỏ nhất`], a: 0, e: `Δ<sub><i>Q</i></sub> chỉ xét 50% số liệu ở giữa.` },
+      { q: `Cho <i>Q</i><sub>1</sub> = 12,5 và <i>Q</i><sub>3</sub> = 18,2. Khoảng tứ phân vị Δ<sub><i>Q</i></sub> bằng`, o: [`5,7`, `30,7`, `2,85`, `6,3`], a: 0, e: `18,2 − 12,5 = 5,7.` },
+      { q: `Bảng: [0; 10): 5; [10; 20): 15; [20; 30): 12; [30; 40): 8 (<i>n</i> = 40). Tứ phân vị thứ nhất <i>Q</i><sub>1</sub> bằng`, o: [`${fr(40, 3)}`, `10`, `15`, `${fr(35, 3)}`], a: 0, e: `<i>Q</i><sub>1</sub> = 10 + ${fr("10 − 5", 15)}·10 = ${fr(40, 3)}.` }
+    ],
+    tf: [
+      { q: `Thời gian chờ khám (phút) của 40 bệnh nhân: [0; 5): 6; [5; 10): 14; [10; 15): 12; [15; 20): 8.`, s: [[`Khoảng biến thiên của mẫu số liệu bằng 20 phút.`, true], [`Tứ phân vị thứ nhất <i>Q</i><sub>1</sub> thuộc nhóm [5; 10).`, true], [`<i>Q</i><sub>3</sub> = 14,17 phút (làm tròn đến hàng phần trăm).`, true], [`Khoảng tứ phân vị nhỏ hơn 7 phút.`, false]], e: `<i>Q</i><sub>1</sub> = 5 + ${fr(4, 14)}·5 ≈ 6,43; <i>Q</i><sub>3</sub> = 10 + ${fr(10, 12)}·5 ≈ 14,17 ⇒ Δ<sub><i>Q</i></sub> ≈ 7,74 &gt; 7.` },
+      { q: `So sánh hai mẫu ghép nhóm <i>A</i> và <i>B</i> cùng đo cân nặng học sinh.`, s: [[`Nếu <i>R<sub>A</sub></i> &lt; <i>R<sub>B</sub></i> thì luôn kết luận được Δ<sub><i>QA</i></sub> &lt; Δ<sub><i>QB</i></sub>.`, false], [`Khoảng tứ phân vị phản ánh độ phân tán của 50% số liệu chính giữa.`, true], [`Đơn vị của <i>R</i> và Δ<sub><i>Q</i></sub> trùng với đơn vị của số liệu.`, true], [`Nếu thêm một nhóm có tần số 0 ở đầu thì khoảng biến thiên không đổi.`, true]], e: `Nhóm đầu và cuối phải có tần số dương mới tính vào <i>R</i>.` }
+    ],
+    sa: [
+      { q: `Cho bảng: [10; 20): 4; [20; 30): 10; [30; 40): 12; [40; 50): 4 (<i>n</i> = 30). Tính khoảng biến thiên <i>R</i>.`, a: "40", e: `50 − 10 = 40.` },
+      { q: `Với bảng số liệu ở câu trên (<i>n</i> = 30), tính khoảng tứ phân vị Δ<sub><i>Q</i></sub> (làm tròn đến hàng phần mười).`, a: "14,2", e: `<i>Q</i><sub>1</sub> = 20 + ${fr("7,5 − 4", 10)}·10 = 23,5; <i>Q</i><sub>3</sub> = 30 + ${fr("22,5 − 14", 12)}·10 ≈ 37,08 ⇒ Δ<sub><i>Q</i></sub> ≈ 13,58! Khoan: 22,5 − 14 = 8,5; 8,5/12*10 = 7,083 ⇒ 37,083 − 23,5 = 13,58 ⇒ 13,6.` },
+      { q: `Một mẫu ghép nhóm có <i>Q</i><sub>1</sub> = 24,5 và Δ<sub><i>Q</i></sub> = 11,5. Tính <i>Q</i><sub>3</sub>.`, a: "36", e: `24,5 + 11,5 = 36.` }
+    ]
+  }
+};
+LES[9].bank.sa[1].a = "13,6";
+
+// ================= BÀI 10 =================
+LES[10] = {
+  ch: 3, t: "Phương sai và độ lệch chuẩn của mẫu số liệu ghép nhóm", sim: { type: "gstats", opt: { kind: "var" } },
+  sum: `
+<h3>1. Giá trị đại diện của mỗi nhóm</h3>
+<div class="box">Nhóm [<i>a<sub>i</sub></i>; <i>a</i><sub><i>i</i>+1</sub>) có <b>giá trị đại diện</b> là <i>c<sub>i</sub></i> = ${fr("<i>a<sub>i</sub></i> + <i>a</i><sub><i>i</i>+1</sub>", 2)}.</div>
+<h3>2. Số trung bình, phương sai và độ lệch chuẩn</h3>
+<div class="box">Cho bảng tần số ghép nhóm với <i>n</i> = <i>n</i><sub>1</sub> + <i>n</i><sub>2</sub> + … + <i>n<sub>k</sub></i>:<br>
+• <b>Số trung bình:</b> ${OV("<i>x</i>")} = ${fr("<i>n</i><sub>1</sub><i>c</i><sub>1</sub> + <i>n</i><sub>2</sub><i>c</i><sub>2</sub> + … + <i>n<sub>k</sub>c<sub>k</sub></i>", "<i>n</i>")}.<br>
+• <b>Phương sai:</b> <i>s</i>² = ${fr(1, "<i>n</i>")}[<i>n</i><sub>1</sub>(<i>c</i><sub>1</sub> − ${OV("<i>x</i>")})² + … + <i>n<sub>k</sub></i>(<i>c<sub>k</sub></i> − ${OV("<i>x</i>")})²] = ${fr(1, "<i>n</i>")}(<i>n</i><sub>1</sub><i>c</i><sub>1</sub>² + … + <i>n<sub>k</sub>c<sub>k</sub></i>²) − ${OV("<i>x</i>")}².<br>
+• <b>Độ lệch chuẩn:</b> <i>s</i> = ${sq("<i>s</i>²")} (cùng đơn vị với số liệu).</div>
+<p class="note">Phương sai và độ lệch chuẩn đo mức độ phân tán quanh số trung bình: <i>s</i> càng nhỏ thì số liệu càng tập trung, ổn định hơn.</p>`,
+  ex: [
+    { q: `Tuổi thọ (năm) của 20 bóng đèn:<br>
+      Nhóm: [2; 4), [4; 6), [6; 8), [8; 10) · Số bóng: 3, 7, 6, 4.<br>
+      Tính số trung bình ${OV("<i>x</i>")}, phương sai <i>s</i>² và độ lệch chuẩn <i>s</i>.`,
+      s: `Giá trị đại diện: <i>c</i><sub>1</sub> = 3, <i>c</i><sub>2</sub> = 5, <i>c</i><sub>3</sub> = 7, <i>c</i><sub>4</sub> = 9 (<i>n</i> = 20).<br>
+      • ${OV("<i>x</i>")} = ${fr("3·3 + 7·5 + 6·7 + 4·9", 20)} = ${fr(122, 20)} = <b>6,1 (năm)</b>.<br>
+      • ${fr(1, 20)}Σ<i>n<sub>i</sub>c<sub>i</sub></i>² = ${fr("3·9 + 7·25 + 6·49 + 4·81", 20)} = ${fr(820, 20)} = 41.<br>
+      • <i>s</i>² = 41 − 6,1² = 41 − 37,21 = <b>3,79</b>; &nbsp;<i>s</i> = ${sq("3,79")} ≈ <b>1,95 (năm)</b>.`,
+      sim: { kind: "var", bins: [[2,4,3],[4,6,7],[6,8,6],[8,10,4]] } },
+    { q: `Hai máy đóng gói cùng có khối lượng trung bình 500 g. Máy A có độ lệch chuẩn <i>s<sub>A</sub></i> = 1,8 g; Máy B có <i>s<sub>B</sub></i> = 3,2 g. Máy nào hoạt động ổn định hơn?`,
+      s: `Vì <i>s<sub>A</sub></i> &lt; <i>s<sub>B</sub></i> nên khối lượng gói hàng của <b>Máy A đồng đều, ổn định hơn</b> Máy B.` }
+  ],
+  pr: [
+    { lv: 1, q: `Tìm giá trị đại diện của các nhóm [10; 14), [14; 18), [18; 22).`,
+      s: `12; 16; 20.` },
+    { lv: 2, q: `Cho bảng: [0; 2): 2; [2; 4): 5; [4; 6): 3 (<i>n</i> = 10). Tính ${OV("<i>x</i>")}, <i>s</i>² và <i>s</i>.`,
+      s: `<i>c<sub>i</sub></i>: 1, 3, 5. ${OV("<i>x</i>")} = ${fr("2 + 15 + 15", 10)} = 3,2. <i>s</i>² = ${fr("2·1 + 5·9 + 3·25", 10)} − 3,2² = 12,2 − 10,24 = <b>1,96</b> ⇒ <i>s</i> = <b>1,4</b>.`,
+      sim: { kind: "var", bins: [[0,2,2],[2,4,5],[4,6,3]] } },
+    { lv: 3, q: `Điểm kiểm tra của 25 HS: [5; 6): 3; [6; 7): 7; [7; 8): 9; [8; 9): 4; [9; 10): 2. Tính độ lệch chuẩn (làm tròn đến hàng phần trăm).`,
+      s: `<i>c<sub>i</sub></i>: 5,5; 6,5; 7,5; 8,5; 9,5. ${OV("<i>x</i>")} = ${fr("182,5", 25)} = 7,3. <i>s</i>² = ${fr("1360,25", 25)} − 7,3² = 54,41 − 53,29 = 1,12 ⇒ <i>s</i> ≈ <b>1,06</b>.`,
+      sim: { kind: "var", bins: [[5,6,3],[6,7,7],[7,8,9],[8,9,4],[9,10,2]] } }
+  ],
+  bank: {
+    mc: [
+      { q: `Giá trị đại diện của nhóm [15; 25) là`, o: [`20`, `10`, `15`, `25`], a: 0, e: `${fr("15 + 25", 2)} = 20.` },
+      { q: `Độ lệch chuẩn <i>s</i> của mẫu số liệu ghép nhóm liên hệ với phương sai <i>s</i>² bởi công thức`, o: [`<i>s</i> = ${sq("<i>s</i>²")}`, `<i>s</i> = <i>s</i>²`, `<i>s</i> = (<i>s</i>²)²`, `<i>s</i> = ${fr("<i>s</i>²", 2)}`], a: 0, e: `Định nghĩa.` },
+      { q: `Cho bảng: [1; 3): 4; [3; 5): 6 (<i>n</i> = 10). Số trung bình ${OV("<i>x</i>")} bằng`, o: [`3,2`, `3`, `3,5`, `2,8`], a: 0, e: `<i>c</i><sub>1</sub> = 2, <i>c</i><sub>2</sub> = 4 ⇒ ${fr("8 + 24", 10)} = 3,2.` },
+      { q: `Với bảng số liệu ở câu trên ([1; 3): 4; [3; 5): 6), phương sai <i>s</i>² bằng`, o: [`0,96`, `0,64`, `1,2`, `0,8`], a: 0, e: `${fr("4·4 + 6·16", 10)} − 3,2² = 11,2 − 10,24 = 0,96.` },
+      { q: `Mẫu số liệu ghép nhóm có phương sai bằng 0 khi và chỉ khi`, o: [`chỉ có một nhóm có tần số dương`, `mọi nhóm có tần số bằng nhau`, `số trung bình bằng 0`, `khoảng biến thiên bằng 0`], a: 0, e: `Mọi <i>c<sub>i</sub></i> có <i>n<sub>i</sub></i> &gt; 0 đều bằng ${OV("<i>x</i>")}.` },
+      { q: `Hai lớp 12A và 12B có điểm trung bình môn Toán bằng nhau; độ lệch chuẩn của 12A là 1,15 và của 12B là 1,68. Nhận xét nào đúng?`, o: [`Điểm của lớp 12A đồng đều hơn lớp 12B`, `Điểm của lớp 12B đồng đều hơn lớp 12A`, `Lớp 12B học giỏi hơn lớp 12A`, `Hai lớp có độ phân tán điểm như nhau`], a: 0, e: `<i>s<sub>A</sub></i> &lt; <i>s<sub>B</sub></i> ⇒ 12A ít phân tán hơn.` }
+    ],
+    tf: [
+      { q: `Cho bảng tần số ghép nhóm: [0; 2): 2; [2; 4): 5; [4; 6): 3.`, s: [[`Cỡ mẫu là <i>n</i> = 10.`, true], [`Số trung bình của mẫu là 3,2.`, true], [`Phương sai của mẫu là 1,96.`, true], [`Độ lệch chuẩn của mẫu là 1,96.`, false]], e: `<i>s</i> = ${sq("1,96")} = 1,4.` },
+      { q: `Khảo sát thời gian hoàn thành bài tập (phút) của hai nhóm học sinh X và Y.`, s: [[`Phương sai của mẫu số liệu ghép nhóm luôn không âm.`, true], [`Độ lệch chuẩn có cùng đơn vị là phút.`, true], [`Nếu nhân mọi đầu mút nhóm với 2 thì độ lệch chuẩn tăng gấp 2 lần.`, true], [`Nếu cộng thêm 5 phút vào mọi đầu mút nhóm thì phương sai tăng thêm 25.`, false]], e: `Cộng hằng số không làm thay đổi độ phân tán nên phương sai giữ nguyên.` }
+    ],
+    sa: [
+      { q: `Cho bảng: [2; 4): 3; [4; 6): 7; [6; 8): 6; [8; 10): 4. Tính phương sai <i>s</i>² (làm tròn đến hàng phần trăm).`, a: "3,79", e: `${OV("<i>x</i>")} = 6,1; <i>s</i>² = 41 − 37,21 = 3,79.` },
+      { q: `Một mẫu số liệu ghép nhóm có phương sai <i>s</i>² = 2,25. Tính độ lệch chuẩn <i>s</i>.`, a: "1,5", e: `${sq("2,25")} = 1,5.` },
+      { q: `Cho bảng: [10; 20): 2; [20; 30): 6; [30; 40): 2. Tính độ lệch chuẩn <i>s</i> (làm tròn đến hàng phần trăm).`, a: "6,32", e: `<i>c<sub>i</sub></i>: 15, 25, 35; ${OV("<i>x</i>")} = 25; <i>s</i>² = ${fr("2·100 + 0 + 2·100", 10)} = 40 ⇒ <i>s</i> = ${sq(40)} ≈ 6,32.` }
+    ]
+  }
+};
+
+// ===================== TIỆN ÍCH CHUNG =====================
+const NS = "http://www.w3.org/2000/svg";
+function S(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function H(tag, attrs, html) { const e = document.createElement(tag); if (attrs) for (const k in attrs) { if (k === "class") e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } if (html != null) e.innerHTML = html; return e; }
+const fmt = (x, d = 3) => { if (!Number.isFinite(x)) return "–"; let r = Math.round(x * 10 ** d) / 10 ** d; if (Object.is(r, -0) || Math.abs(r) < 10 ** -d / 2) r = 0; let s = r.toFixed(d); if (s.includes(".")) s = s.replace(/\.?0+$/, ""); return s.replace("-", "−").replace(".", ","); };
+const parseNum = s => { if (s == null) return NaN; s = String(s).trim().replace(/\s/g, "").replace(/−/g, "-").replace(",", "."); if (s === "") return NaN; if (/^-?\d+(\.\d+)?\/-?\d+(\.\d+)?$/.test(s)) { const [a, b] = s.split("/").map(Number); return a / b; } return /^-?(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN; };
+const DEG = Math.PI / 180;
+
+// ----------- Mặt phẳng toạ độ SVG dùng chung -----------
+function Plane(host, o) {
+  const W = 640, Hh = o.H || 450;
+  const svg = S("svg", { viewBox: `0 0 ${W} ${Hh}`, class: "plane", role: "img", "aria-label": o.label || "Mặt phẳng toạ độ" }, host);
+  const xmin = o.xmin, xmax = o.xmax, sc = W / (xmax - xmin);
+  const ymax = o.ymax != null ? o.ymax : Hh / sc / 2, ymin = ymax - Hh / sc;
+  const P = { svg, sc, xmin, xmax, ymin, ymax, pts: {} };
+  P.px = x => (x - xmin) * sc; P.py = y => (ymax - y) * sc;
+  const gGrid = S("g", {}, svg), gFill = S("g", {}, svg), gDraw = S("g", {}, svg), gPts = S("g", {}, svg);
+  const step = o.step || 1, lab = o.labelEvery || (sc < 28 ? 2 : 1);
+  for (let x = Math.ceil(xmin / step) * step; x <= xmax; x += step) {
+    const ax = Math.abs(x) < 1e-9;
+    S("line", { x1: P.px(x), y1: 0, x2: P.px(x), y2: Hh, stroke: ax ? "#6d84a8" : "#16243a", "stroke-width": ax ? 1.6 : 1 }, gGrid);
+    if (!ax && Math.round(x / step) % lab === 0) S("text", { x: P.px(x), y: Math.min(Hh - 4, Math.max(12, P.py(0) + 15)), fill: "#6f86a8", "font-size": 11, "text-anchor": "middle" }, gGrid).textContent = fmt(x, 2);
+  }
+  for (let y = Math.ceil(ymin / step) * step; y <= ymax; y += step) {
+    const ax = Math.abs(y) < 1e-9;
+    S("line", { x1: 0, y1: P.py(y), x2: W, y2: P.py(y), stroke: ax ? "#6d84a8" : "#16243a", "stroke-width": ax ? 1.6 : 1 }, gGrid);
+    if (!ax && Math.round(y / step) % lab === 0) S("text", { x: Math.min(W - 6, Math.max(14, P.px(0) - 6)), y: P.py(y) + 4, fill: "#6f86a8", "font-size": 11, "text-anchor": "end" }, gGrid).textContent = fmt(y, 2);
+  }
+  if (xmin < 0 && xmax > 0 && ymin < 0 && ymax > 0) {
+    S("text", { x: P.px(0) - 6, y: P.py(0) + 15, fill: "#8fa3bf", "font-size": 12, "text-anchor": "end", "font-style": "italic" }, gGrid).textContent = "O";
+    S("text", { x: W - 8, y: P.py(0) - 6, fill: "#8fa3bf", "font-size": 13, "text-anchor": "end", "font-style": "italic" }, gGrid).textContent = "x";
+    S("text", { x: P.px(0) + 8, y: 14, fill: "#8fa3bf", "font-size": 13, "font-style": "italic" }, gGrid).textContent = "y";
+  }
+  P.clear = () => { while (gDraw.firstChild) gDraw.removeChild(gDraw.firstChild); while (gFill.firstChild) gFill.removeChild(gFill.firstChild); };
+  P.line = (x1, y1, x2, y2, st = {}) => S("line", { x1: P.px(x1), y1: P.py(y1), x2: P.px(x2), y2: P.py(y2), stroke: st.c || "#cbd5e1", "stroke-width": st.w || 2, "stroke-dasharray": st.dash || "none", "stroke-linecap": "round" }, st.g || gDraw);
+  P.rect = (x1, y1, x2, y2, st = {}) => { const X1 = P.px(x1), X2 = P.px(x2), Y1 = P.py(y1), Y2 = P.py(y2); S("rect", { x: Math.min(X1, X2), y: Math.min(Y1, Y2), width: Math.abs(X2 - X1), height: Math.abs(Y2 - Y1), fill: st.fill || "rgba(30,136,255,.12)", stroke: st.c || "none", "stroke-width": st.w || 1 }, gFill); };
+  P.dot = (x, y, c = "#fff", r = 4.5) => S("circle", { cx: P.px(x), cy: P.py(y), r, fill: c, stroke: "#05080e", "stroke-width": 1.2 }, gDraw);
+  P.text = (x, y, s, st = {}) => { const t = S("text", { x: P.px(x) + (st.dx || 0), y: P.py(y) + (st.dy || 0), fill: st.c || "#e8f0fb", "font-size": st.size || 13, "text-anchor": st.anchor || "middle", "font-weight": st.bold ? 700 : 400, "font-style": st.it ? "italic" : "normal", "paint-order": "stroke", stroke: "#05080e", "stroke-width": 3 }, gDraw); t.textContent = s; return t; };
+  P.plot = (fn, st = {}) => {
+    let d = "", pen = false;
+    const N = 560;
+    for (let i = 0; i <= N; i++) {
+      const x = xmin + (xmax - xmin) * i / N, y = fn(x);
+      if (!Number.isFinite(y) || y < ymin - 25 || y > ymax + 25) { pen = false; continue; }
+      d += `${pen ? "L" : "M"}${P.px(x).toFixed(1)},${P.py(y).toFixed(1)}`; pen = true;
+    }
+    if (d) S("path", { d, fill: "none", stroke: st.c || "#5cb3ff", "stroke-width": st.w || 2.8, "stroke-dasharray": st.dash || "none" }, gDraw);
+  };
+  return P;
+}
+
+const SIMS = {};
+
+// ===================== BÀI 1, 2, 4: HÀM BẬC BA & ĐẠO HÀM =====================
+SIMS.func = (host, pre = {}) => {
+  const mode = pre.mode || "mono";
+  host.innerHTML = `<div class="simgrid"><div class="card stage" id="fnStage"></div>
+  <div class="card"><h4>Hàm số <i>y</i> = <i>ax</i>³ + <i>bx</i>² + <i>cx</i> + <i>d</i></h4>
+  <div class="row2">
+    <label><i>a</i> = <input id="fa" type="number" step="0.5" value="${pre.a != null ? pre.a : 1}"></label>
+    <label><i>b</i> = <input id="fb" type="number" step="0.5" value="${pre.b != null ? pre.b : -3}"></label>
+    <label><i>c</i> = <input id="fc" type="number" step="0.5" value="${pre.c != null ? pre.c : 0}"></label>
+    <label><i>d</i> = <input id="fd" type="number" step="0.5" value="${pre.d != null ? pre.d : 2}"></label>
+  </div>
+  ${mode === "minmax" ? `<div class="row2"><label>Đoạn [<i>α</i>; <i>β</i>] — <i>α</i> = <input id="flo" type="number" step="0.5" value="${pre.lo != null ? pre.lo : -1}"></label><label><i>β</i> = <input id="fhi" type="number" step="0.5" value="${pre.hi != null ? pre.hi : 3}"></label></div>` : ""}
+  ${mode === "cubic" ? `<label>Đường thẳng <i>y</i> = <i>m</i>: <output id="fmV">1</output><input id="fm" type="range" min="-6" max="8" step="0.25" value="1"></label>` : ""}
+  <label class="chk"><input type="checkbox" id="showD" ${mode === "mono" ? "checked" : ""}> Hiện đồ thị đạo hàm <i>y</i>' = <i>f</i>'(<i>x</i>)</label>
+  <div id="fnOut" class="out"></div></div></div>`;
+  const P = Plane(host.querySelector("#fnStage"), { xmin: -5, xmax: 5, ymax: 7, label: "Đồ thị hàm số" });
+  host.querySelectorAll("input").forEach(e => e.addEventListener("input", draw));
+  function draw() {
+    P.clear();
+    const a = parseNum(host.querySelector("#fa").value) || 0, b = parseNum(host.querySelector("#fb").value) || 0, c = parseNum(host.querySelector("#fc").value) || 0, d = parseNum(host.querySelector("#fd").value) || 0;
+    const f = x => ((a * x + b) * x + c) * x + d, df = x => (3 * a * x + 2 * b) * x + c;
+    if (host.querySelector("#showD").checked) P.plot(df, { c: "#26d0f0", w: 2, dash: "6 5" });
+    P.plot(f, { c: "#5cb3ff", w: 3 });
+    // tìm điểm dừng
+    const crits = [];
+    if (Math.abs(a) > 1e-9) {
+      const D = 4 * b * b - 12 * a * c;
+      if (D > 1e-9) { crits.push((-2 * b - Math.sqrt(D)) / (6 * a), (-2 * b + Math.sqrt(D)) / (6 * a)); }
+      else if (Math.abs(D) <= 1e-9) crits.push(-b / (3 * a));
+    } else if (Math.abs(b) > 1e-9) crits.push(-c / (2 * b));
+    crits.sort((x, y) => x - y);
+    crits.forEach(x => {
+      const y = f(x), dd = 6 * a * x + 2 * b;
+      const col = dd < -1e-9 ? "#22c55e" : dd > 1e-9 ? "#fbbf24" : "#94a3b8";
+      const tag = dd < -1e-9 ? "CĐ" : dd > 1e-9 ? "CT" : "Uốn";
+      P.dot(x, y, col, 5.5); P.text(x, y, `${tag}(${fmt(x,2)}; ${fmt(y,2)})`, { c: col, dy: dd < 0 ? -12 : 18, bold: true });
+    });
+    let h = `<div><i>f</i>'(<i>x</i>) = ${fmt(3*a)}<i>x</i>² + ${fmt(2*b)}<i>x</i> + ${fmt(c)}</div>`;
+    if (Math.abs(a) > 1e-9) {
+      const xi = -b / (3 * a), yi = f(xi);
+      P.dot(xi, yi, "#a78bfa", 4);
+      h += `<div>Tâm đối xứng (điểm uốn): <b style="color:#a78bfa">I(${fmt(xi, 2)}; ${fmt(yi, 2)})</b></div>`;
+    }
+    if (crits.length === 2 && Math.abs(a) > 1e-9) {
+      const [x1, x2] = crits;
+      h += a > 0
+        ? `<div>Đồng biến trên (−∞; ${fmt(x1,2)}) và (${fmt(x2,2)}; +∞); nghịch biến trên (${fmt(x1,2)}; ${fmt(x2,2)}).</div>`
+        : `<div>Nghịch biến trên (−∞; ${fmt(x1,2)}) và (${fmt(x2,2)}; +∞); đồng biến trên (${fmt(x1,2)}; ${fmt(x2,2)}).</div>`;
+      h += `<div>Cực trị: <i>f</i>(${fmt(x1,2)}) = <b>${fmt(f(x1),2)}</b> (${a>0?"CĐ":"CT"}), <i>f</i>(${fmt(x2,2)}) = <b>${fmt(f(x2),2)}</b> (${a>0?"CT":"CĐ"}).</div>`;
+    } else if (Math.abs(a) > 1e-9) {
+      h += `<div>Hàm số luôn ${a > 0 ? "<b class='okc'>đồng biến</b>" : "<b class='badc'>nghịch biến</b>"} trên ℝ (không có cực trị).</div>`;
+    }
+    if (mode === "minmax") {
+      let lo = parseNum(host.querySelector("#flo").value), hi = parseNum(host.querySelector("#fhi").value);
+      if (Number.isFinite(lo) && Number.isFinite(hi) && lo < hi) {
+        P.rect(lo, P.ymin, hi, P.ymax, { fill: "rgba(251,191,36,.08)" });
+        P.line(lo, P.ymin, lo, P.ymax, { c: "#fbbf24", w: 1.3, dash: "5 4" });
+        P.line(hi, P.ymin, hi, P.ymax, { c: "#fbbf24", w: 1.3, dash: "5 4" });
+        const cand = [lo, hi, ...crits.filter(x => x > lo && x < hi)];
+        const vals = cand.map(x => ({ x, y: f(x) }));
+        const mx = Math.max(...vals.map(v => v.y)), mn = Math.min(...vals.map(v => v.y));
+        vals.forEach(v => P.dot(v.x, v.y, Math.abs(v.y - mx) < 1e-9 ? "#22c55e" : Math.abs(v.y - mn) < 1e-9 ? "#f43f5e" : "#cbd5e1", 5));
+        h += `<div class="hlc">Trên [${fmt(lo,2)}; ${fmt(hi,2)}]: max <i>f</i> = <b class="okc">${fmt(mx,3)}</b>; min <i>f</i> = <b class="badc">${fmt(mn,3)}</b>.</div>`;
+      }
+    }
+    if (mode === "cubic") {
+      const m = +host.querySelector("#fm").value; host.querySelector("#fmV").textContent = fmt(m, 2);
+      P.line(P.xmin, m, P.xmax, m, { c: "#fbbf24", w: 2 });
+      // đếm số giao điểm trên [-50, 50]
+      let roots = 0, prev = f(-50) - m;
+      for (let i = 1; i <= 2000; i++) { const cur = f(-50 + i * 0.05) - m; if (prev === 0 || prev * cur < 0) roots++; prev = cur; }
+      h += `<div>Đường thẳng <i>y</i> = ${fmt(m,2)} cắt đồ thị tại <b class="hlc">${roots} điểm</b>.</div>`;
+    }
+    host.querySelector("#fnOut").innerHTML = h;
+  }
+  draw();
+};
+
+// ===================== BÀI 3: ĐƯỜNG TIỆM CẬN =====================
+SIMS.asym = (host, pre = {}) => {
+  host.innerHTML = `<div class="simgrid"><div class="card stage" id="asStage"></div>
+  <div class="card"><h4>Hàm phân thức <i>y</i> = ${fr("<i>px</i>² + <i>qx</i> + <i>r</i>", "<i>sx</i> + <i>u</i>")}</h4>
+  <div class="row3">
+    <label><i>p</i> = <input id="ap" type="number" step="1" value="${pre.p != null ? pre.p : 1}"></label>
+    <label><i>q</i> = <input id="aq" type="number" step="1" value="${pre.q != null ? pre.q : -2}"></label>
+    <label><i>r</i> = <input id="ar" type="number" step="1" value="${pre.r != null ? pre.r : 2}"></label>
+  </div>
+  <div class="row2">
+    <label><i>s</i> = <input id="as" type="number" step="1" value="${pre.s != null ? pre.s : 1}"></label>
+    <label><i>u</i> = <input id="au" type="number" step="1" value="${pre.u != null ? pre.u : -1}"></label>
+  </div>
+  <div id="asOut" class="out"></div>
+  <p class="note">Đặt <i>p</i> = 0 để xem hàm nhất biến (tiệm cận đứng + tiệm cận ngang); đặt <i>p</i> ≠ 0 để xem tiệm cận đứng + tiệm cận xiên.</p></div></div>`;
+  const P = Plane(host.querySelector("#asStage"), { xmin: -7, xmax: 7, ymax: 7, label: "Đường tiệm cận" });
+  host.querySelectorAll("input").forEach(e => e.addEventListener("input", draw));
+  function draw() {
+    P.clear();
+    const p = parseNum(host.querySelector("#ap").value) || 0, q = parseNum(host.querySelector("#aq").value) || 0, r = parseNum(host.querySelector("#ar").value) || 0;
+    const s = parseNum(host.querySelector("#as").value) || 0, u = parseNum(host.querySelector("#au").value) || 0;
+    const out = host.querySelector("#asOut");
+    if (Math.abs(s) < 1e-9) { out.innerHTML = `<span class="badc">Cần nhập hệ số mẫu <i>s</i> ≠ 0.</span>`; return; }
+    const x0 = -u / s;
+    const numAt = p * x0 * x0 + q * x0 + r;
+    P.plot(x => Math.abs(s * x + u) < 1e-4 ? NaN : (p * x * x + q * x + r) / (s * x + u), { c: "#5cb3ff", w: 3 });
+    if (Math.abs(numAt) < 1e-9) {
+      out.innerHTML = `<div class="badc">Tử và mẫu cùng triệt tiêu tại <i>x</i> = ${fmt(x0, 2)} nên đồ thị rút gọn thành đường thẳng, không có đường tiệm cận.</div>`;
+      return;
+    }
+    P.line(x0, P.ymin, x0, P.ymax, { c: "#f43f5e", w: 2, dash: "7 5" });
+    const a = p / s, b = (q - a * u) / s, rem = r - b * u;
+    P.line(P.xmin, a * P.xmin + b, P.xmax, a * P.xmax + b, { c: "#fbbf24", w: 2, dash: "7 5" });
+    const yI = a * x0 + b;
+    P.dot(x0, yI, "#34d399", 5.5); P.text(x0, yI, `I(${fmt(x0,2)}; ${fmt(yI,2)})`, { c: "#34d399", dy: -12, bold: true });
+    out.innerHTML = `<div>Biến đổi: <i>y</i> = ${Math.abs(a) > 1e-9 ? fmt(a,2) + "<i>x</i> + " : ""}${fmt(b,2)} + ${fr(fmt(rem,2), fmt(s) + "<i>x</i> + " + fmt(u))}</div>
+    <div>• <b style="color:#f43f5e">Tiệm cận đứng:</b> <i>x</i> = ${fmt(x0, 3)}</div>
+    <div>• <b style="color:#fbbf24">${Math.abs(a) < 1e-9 ? "Tiệm cận ngang" : "Tiệm cận xiên"}:</b> <i>y</i> = ${Math.abs(a) < 1e-9 ? fmt(b, 3) : fmt(a, 3) + "<i>x</i> + " + fmt(b, 3)}</div>
+    <div>• <b style="color:#34d399">Tâm đối xứng:</b> <i>I</i>(${fmt(x0, 3)}; ${fmt(yI, 3)})</div>`;
+  }
+  draw();
+};
+
+// ===================== BÀI 6, 7, 8: HÌNH HỌC KHÔNG GIAN 3D =====================
+SIMS.vec3 = (host, pre = {}) => {
+  const mode = pre.mode || "box";
+  if (mode === "box") {
+    host.innerHTML = `<div class="simgrid"><div class="card stage"><svg id="b3svg" viewBox="0 0 640 430" class="plane" role="img" aria-label="Quy tắc hình hộp"></svg></div>
+    <div class="card"><h4>Kích thước hình hộp chữ nhật <i>ABCD.A'B'C'D'</i></h4>
+    <label><i>AB</i> = <output id="lxV"></output><input id="lx" type="range" min="1" max="8" step="0.5" value="${pre.lx || 3}"></label>
+    <label><i>AD</i> = <output id="lyV"></output><input id="ly" type="range" min="1" max="8" step="0.5" value="${pre.ly || 4}"></label>
+    <label><i>AA'</i> = <output id="lzV"></output><input id="lz" type="range" min="1" max="12" step="0.5" value="${pre.lz || 5}"></label>
+    <div id="b3Out" class="out"></div>
+    <p class="note">Quy tắc hình hộp: ${V("<i>AB</i>")} + ${V("<i>AD</i>")} + ${V("<i>AA'</i>")} = ${V("<i>AC'</i>")} (đường chéo màu vàng).</p></div></div>`;
+    const svg = host.querySelector("#b3svg");
+    host.querySelectorAll("input").forEach(e => e.oninput = draw);
+    function draw() {
+      const lx = +host.querySelector("#lx").value, ly = +host.querySelector("#ly").value, lz = +host.querySelector("#lz").value;
+      host.querySelector("#lxV").textContent = fmt(lx); host.querySelector("#lyV").textContent = fmt(ly); host.querySelector("#lzV").textContent = fmt(lz);
+      svg.innerHTML = "";
+      const sc = 220 / Math.max(lx, ly, lz, 5), ox = 230, oy = 330;
+      const P3 = (x, y, z) => [ox + y * sc - x * sc * 0.48, oy - z * sc + x * sc * 0.32];
+      const A = P3(0,0,0), B = P3(lx,0,0), C = P3(lx,ly,0), D = P3(0,ly,0);
+      const A1 = P3(0,0,lz), B1 = P3(lx,0,lz), C1 = P3(lx,ly,lz), D1 = P3(0,ly,lz);
+      const line = (p, q, c, w, d) => S("line", { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: c, "stroke-width": w, "stroke-dasharray": d || "none" }, svg);
+      const arr = (p, q, c, w = 3.5) => {
+        const a = Math.atan2(q[1] - p[1], q[0] - p[0]), h = 12;
+        line(p, [q[0] - h * .7 * Math.cos(a), q[1] - h * .7 * Math.sin(a)], c, w);
+        S("polygon", { points: `${q[0]},${q[1]} ${q[0]-h*Math.cos(a-.38)},${q[1]-h*Math.sin(a-.38)} ${q[0]-h*Math.cos(a+.38)},${q[1]-h*Math.sin(a+.38)}`, fill: c }, svg);
+      };
+      const lbl = (p, s, dx, dy, c = "#e8f0fb") => { const t = S("text", { x: p[0] + dx, y: p[1] + dy, fill: c, "font-size": 14, "font-weight": 700, "font-style": "italic" }, svg); t.textContent = s; };
+      [[B,C],[C,D],[C,C1],[B,B1],[D,D1],[A1,B1],[B1,C1],[C1,D1],[D1,A1]].forEach(([p,q]) => line(p, q, "#33507a", 1.8));
+      line(A, C, "#475569", 1.3, "5 4");
+      arr(A, B, "#5cb3ff", 3.5); arr(A, D, "#26d0f0", 3.5); arr(A, A1, "#a78bfa", 3.5);
+      arr(A, C1, "#fbbf24", 4);
+      lbl(A, "A", -16, 6); lbl(B, "B", -16, 14, "#5cb3ff"); lbl(C, "C", 8, 12); lbl(D, "D", 10, 6, "#26d0f0");
+      lbl(A1, "A'", -20, -4, "#a78bfa"); lbl(B1, "B'", -18, 4); lbl(C1, "C'", 10, -4, "#fbbf24"); lbl(D1, "D'", 10, -4);
+      const diag = Math.hypot(lx, ly, lz), ang = Math.acos(lx / diag) / DEG;
+      host.querySelector("#b3Out").innerHTML = `<div>|${V("<i>AC'</i>")}| = √(${fmt(lx)}² + ${fmt(ly)}² + ${fmt(lz)}²) = √${fmt(lx*lx+ly*ly+lz*lz)} ≈ <b class="hlc">${fmt(diag, 3)}</b></div>
+      <div>${V("<i>AC'</i>")} · ${V("<i>AB</i>")} = <i>AB</i>² = ${fmt(lx*lx)}; &nbsp;góc (${V("<i>AC'</i>")}, ${V("<i>AB</i>")}) = <b>${fmt(ang, 2)}°</b></div>`;
+    }
+    draw();
+  } else {
+    const u0 = pre.u || pre.A || [2, -3, 4], v0 = pre.v || [1, 2, -1];
+    host.innerHTML = `<div class="simgrid one"><div class="card"><h4>Vectơ ${V("<i>u</i>")} = (<i>x</i><sub>1</sub>; <i>y</i><sub>1</sub>; <i>z</i><sub>1</sub>)</h4>
+    <div class="row3"><label><i>x</i><sub>1</sub> = <input id="ux" type="number" step="0.5" value="${u0[0]}"></label><label><i>y</i><sub>1</sub> = <input id="uy" type="number" step="0.5" value="${u0[1]}"></label><label><i>z</i><sub>1</sub> = <input id="uz" type="number" step="0.5" value="${u0[2]}"></label></div>
+    <h4>Vectơ ${V("<i>v</i>")} = (<i>x</i><sub>2</sub>; <i>y</i><sub>2</sub>; <i>z</i><sub>2</sub>)</h4>
+    <div class="row3"><label><i>x</i><sub>2</sub> = <input id="vx" type="number" step="0.5" value="${v0[0]}"></label><label><i>y</i><sub>2</sub> = <input id="vy" type="number" step="0.5" value="${v0[1]}"></label><label><i>z</i><sub>2</sub> = <input id="vz" type="number" step="0.5" value="${v0[2]}"></label></div>
+    <div id="v3Out" class="out"></div></div>
+    <div class="card"><h4>Hình chiếu & đối xứng của điểm <i>M</i>(${V("<i>u</i>")})</h4><div id="v3Proj" class="out"></div></div></div>`;
+    host.querySelectorAll("input").forEach(e => e.oninput = calc);
+    function calc() {
+      const u = ["ux","uy","uz"].map(id => parseNum(host.querySelector("#"+id).value) || 0);
+      const v = ["vx","vy","vz"].map(id => parseNum(host.querySelector("#"+id).value) || 0);
+      const sum = u.map((x, i) => x + v[i]), diff = u.map((x, i) => x - v[i]);
+      const dot = u[0]*v[0] + u[1]*v[1] + u[2]*v[2], lu = Math.hypot(...u), lv = Math.hypot(...v);
+      const cs = (lu && lv) ? dot / (lu * lv) : NaN, ang = Number.isFinite(cs) ? Math.acos(Math.max(-1, Math.min(1, cs))) / DEG : NaN;
+      const dist = Math.hypot(...diff);
+      host.querySelector("#v3Out").innerHTML = `<div>${V("<i>u</i>")} + ${V("<i>v</i>")} = (${sum.map(x=>fmt(x)).join("; ")})</div>
+      <div>${V("<i>u</i>")} − ${V("<i>v</i>")} = (${diff.map(x=>fmt(x)).join("; ")})</div>
+      <div>|${V("<i>u</i>")}| = <b>${fmt(lu, 3)}</b>; &nbsp;|${V("<i>v</i>")}| = <b>${fmt(lv, 3)}</b>; &nbsp;khoảng cách <i>UV</i> = <b>${fmt(dist, 3)}</b></div>
+      <div><b>${V("<i>u</i>")} · ${V("<i>v</i>")}</b> = <b class="hlc">${fmt(dot, 3)}</b> ${Math.abs(dot) < 1e-9 && lu && lv ? "<b class='okc'>(vuông góc)</b>" : ""}</div>
+      <div>Góc (${V("<i>u</i>")}, ${V("<i>v</i>")}) = <b>${Number.isFinite(ang) ? fmt(ang, 2) + "°" : "–"}</b></div>`;
+      host.querySelector("#v3Proj").innerHTML = `<div>Điểm <i>M</i>(${u.map(x=>fmt(x)).join("; ")}) ⇒ ${V("<i>OM</i>")} = ${fmt(u[0])}${V("<i>i</i>")} + ${fmt(u[1])}${V("<i>j</i>")} + ${fmt(u[2])}${V("<i>k</i>")}</div>
+      <ul class="tight">
+        <li>Hình chiếu lên <i>Ox</i>: (${fmt(u[0])}; 0; 0); lên <i>Oy</i>: (0; ${fmt(u[1])}; 0); lên <i>Oz</i>: (0; 0; ${fmt(u[2])})</li>
+        <li>Hình chiếu lên (<i>Oxy</i>): (${fmt(u[0])}; ${fmt(u[1])}; 0); (<i>Oyz</i>): (0; ${fmt(u[1])}; ${fmt(u[2])}); (<i>Oxz</i>): (${fmt(u[0])}; 0; ${fmt(u[2])})</li>
+        <li>Đối xứng qua (<i>Oxy</i>): (${fmt(u[0])}; ${fmt(u[1])}; ${fmt(-u[2])}); qua gốc <i>O</i>: (${fmt(-u[0])}; ${fmt(-u[1])}; ${fmt(-u[2])})</li>
+      </ul>`;
+    }
+    calc();
+  }
+};
+
+// ===================== BÀI 5: BÀI TOÁN TỐI ƯU KINH TẾ =====================
+SIMS.econ = (host, pre = {}) => {
+  host.innerHTML = `<div class="simgrid"><div class="card stage" id="ecStage"></div>
+  <div class="card"><h4>Mô hình lợi nhuận doanh nghiệp</h4>
+  <label>Giá bán 1 sản phẩm <i>p</i> (nghìn đồng): <input id="ep" type="number" step="5" value="${pre.p || 120}"></label>
+  <label>Chi phí <i>C</i>(<i>x</i>) = <i>ax</i>² + <i>bx</i> + <i>c</i> (nghìn đồng):</label>
+  <div class="row3"><label><i>a</i> = <input id="ec2" type="number" step="0.2" value="${pre.c2 || 1}"></label><label><i>b</i> = <input id="ec1" type="number" step="5" value="${pre.c1 || 20}"></label><label><i>c</i> = <input id="ec0" type="number" step="50" value="${pre.c0 || 400}"></label></div>
+  <label>Sản lượng đang xét <i>x</i> = <output id="exV">50</output><input id="ex" type="range" min="0" max="${pre.xmax || 100}" step="1" value="50"></label>
+  <div id="ecOut" class="out"></div></div></div>`;
+  const xmax = pre.xmax || 100;
+  const P = Plane(host.querySelector("#ecStage"), { xmin: 0, xmax, ymax: 14000, step: 10, labelEvery: 2, label: "Doanh thu, chi phí và lợi nhuận" });
+  host.querySelectorAll("input").forEach(e => e.oninput = draw);
+  function draw() {
+    P.clear();
+    const p = parseNum(host.querySelector("#ep").value) || 0, a = parseNum(host.querySelector("#ec2").value) || 0, b = parseNum(host.querySelector("#ec1").value) || 0, c = parseNum(host.querySelector("#ec0").value) || 0;
+    const x = +host.querySelector("#ex").value; host.querySelector("#exV").textContent = x;
+    const R = t => p * t, C = t => a * t * t + b * t + c, Prof = t => R(t) - C(t);
+    P.plot(R, { c: "#26d0f0", w: 2 }); P.plot(C, { c: "#f43f5e", w: 2 }); P.plot(Prof, { c: "#22c55e", w: 3 });
+    P.dot(x, Prof(x), "#fbbf24", 5.5);
+    const xOpt = a > 0 ? Math.max(0, Math.min(xmax, (p - b) / (2 * a))) : xmax;
+    P.dot(xOpt, Prof(xOpt), "#22c55e", 6); P.text(xOpt, Prof(xOpt), `Max(${fmt(xOpt,1)}; ${fmt(Prof(xOpt),0)})`, { c: "#22c55e", dy: -12, bold: true });
+    host.querySelector("#ecOut").innerHTML = `<div><span style="color:#26d0f0">■ Doanh thu</span> <i>R</i>(${x}) = ${fmt(R(x))} · <span style="color:#f43f5e">■ Chi phí</span> <i>C</i>(${x}) = ${fmt(C(x))}</div>
+    <div><span style="color:#22c55e">■ Lợi nhuận</span> <i>P</i>(${x}) = <b class="hlc">${fmt(Prof(x))} nghìn đồng</b> · Chi phí biên <i>C</i>'(${x}) = ${fmt(2*a*x + b)}</div>
+    <div>Lợi nhuận tối đa đạt được tại <b><i>x</i> = ${fmt(xOpt, 2)} sản phẩm</b> với <i>P</i><sub>max</sub> = <b class="okc">${fmt(Prof(xOpt), 2)} nghìn đồng</b>.</div>`;
+  }
+  draw();
+};
+
+// ===================== BÀI 9 & 10: THỐNG KÊ GHÉP NHÓM =====================
+SIMS.gstats = (host, pre = {}) => {
+  const defaultBins = pre.bins || [[30,45,4],[45,60,10],[60,75,14],[75,90,8],[90,105,4]];
+  host.innerHTML = `<div class="simgrid"><div class="card stage"><svg id="gsSvg" viewBox="0 0 640 370" class="plane" role="img" aria-label="Biểu đồ tần số ghép nhóm"></svg></div>
+  <div class="card"><h4>Nhập bảng tần số ghép nhóm</h4>
+  <textarea id="gsIn" rows="4" aria-label="Bảng ghép nhóm">${defaultBins.map(b => `${b[0]}-${b[1]}: ${b[2]}`).join("\n")}</textarea>
+  <p class="note">Mỗi dòng một nhóm theo mẫu <code>cận_dưới-cận_trên: tần_số</code> (ví dụ <code>30-45: 4</code>).</p>
+  <div class="btns">
+    <button class="secondary sm" data-b="30-45: 4&#10;45-60: 10&#10;60-75: 14&#10;75-90: 8&#10;90-105: 4">Thời gian tự học</button>
+    <button class="secondary sm" data-b="2-4: 3&#10;4-6: 7&#10;6-8: 6&#10;8-10: 4">Tuổi thọ bóng đèn</button>
+    <button class="secondary sm" data-b="5-6: 3&#10;6-7: 7&#10;7-8: 9&#10;8-9: 4&#10;9-10: 2">Điểm kiểm tra</button>
+  </div>
+  <div id="gsOut" class="out"></div></div></div>`;
+  const ta = host.querySelector("#gsIn"), svg = host.querySelector("#gsSvg");
+  host.querySelectorAll("[data-b]").forEach(b => b.onclick = () => { ta.value = b.dataset.b; draw(); });
+  ta.oninput = draw;
+  function parseBins(txt) {
+    const out = [];
+    for (const line of txt.split(/\n+/)) {
+      const t = line.trim(); if (!t) continue;
+      const m = t.match(/^(-?\d+(?:[.,]\d+)?)\s*[-–;]\s*(-?\d+(?:[.,]\d+)?)\s*[:=]\s*(\d+)$/);
+      if (!m) return null;
+      const lo = parseNum(m[1]), hi = parseNum(m[2]), f = +m[3];
+      if (!Number.isFinite(lo) || !Number.isFinite(hi) || lo >= hi) return null;
+      out.push({ lo, hi, f, c: (lo + hi) / 2 });
+    }
+    return out.length ? out : null;
+  }
+  function draw() {
+    const bins = parseBins(ta.value), o = host.querySelector("#gsOut"); svg.innerHTML = "";
+    if (!bins) { o.innerHTML = `<span class="badc">Định dạng chưa đúng. Hãy nhập mỗi dòng dạng <code>10-20: 5</code>.</span>`; return; }
+    const n = bins.reduce((s, b) => s + b.f, 0);
+    if (!n) { o.innerHTML = `<span class="badc">Tổng tần số phải dương.</span>`; return; }
+    const pos = bins.filter(b => b.f > 0);
+    const R = pos[pos.length - 1].hi - pos[0].lo;
+    let cum = 0; bins.forEach(b => { b.c0 = cum; cum += b.f; b.c1 = cum; });
+    const quant = r => {
+      const target = r * n / 4;
+      const m = bins.find(b => b.c1 >= target - 1e-12);
+      return m.lo + (target - m.c0) / m.f * (m.hi - m.lo);
+    };
+    const Q1 = quant(1), Q2 = quant(2), Q3 = quant(3), dQ = Q3 - Q1;
+    const mean = bins.reduce((s, b) => s + b.f * b.c, 0) / n;
+    const v2 = bins.reduce((s, b) => s + b.f * (b.c - mean) ** 2, 0) / n;
+    const sd = Math.sqrt(v2);
+    // vẽ histogram
+    const lo = bins[0].lo, hi = bins[bins.length - 1].hi, maxF = Math.max(...bins.map(b => b.f));
+    const X = v => 50 + (v - lo) / (hi - lo) * 550, Y = f => 300 - f / maxF * 230;
+    S("line", { x1: 45, y1: 300, x2: 610, y2: 300, stroke: "#6d84a8", "stroke-width": 1.5 }, svg);
+    S("line", { x1: 50, y1: 40, x2: 50, y2: 305, stroke: "#6d84a8", "stroke-width": 1.5 }, svg);
+    bins.forEach(b => {
+      S("rect", { x: X(b.lo), y: Y(b.f), width: Math.max(2, X(b.hi) - X(b.lo) - 2), height: 300 - Y(b.f), fill: "rgba(30,136,255,.35)", stroke: "#5cb3ff", "stroke-width": 1.8 }, svg);
+      S("text", { x: (X(b.lo) + X(b.hi)) / 2, y: Y(b.f) - 6, fill: "#e8f0fb", "font-size": 12, "text-anchor": "middle", "font-weight": 700 }, svg).textContent = b.f;
+      S("text", { x: X(b.lo), y: 320, fill: "#8fa3bf", "font-size": 11, "text-anchor": "middle" }, svg).textContent = fmt(b.lo, 2);
+    });
+    S("text", { x: X(hi), y: 320, fill: "#8fa3bf", "font-size": 11, "text-anchor": "middle" }, svg).textContent = fmt(hi, 2);
+    [[Q1, "#26d0f0", "Q₁"], [Q2, "#fbbf24", "Q₂"], [Q3, "#a78bfa", "Q₃"]].forEach(([v, col, lb]) => {
+      S("line", { x1: X(v), y1: 55, x2: X(v), y2: 300, stroke: col, "stroke-width": 2, "stroke-dasharray": "5 4" }, svg);
+      S("text", { x: X(v), y: 48, fill: col, "font-size": 12, "text-anchor": "middle", "font-weight": 700 }, svg).textContent = lb;
+    });
+    S("line", { x1: X(mean), y1: 68, x2: X(mean), y2: 300, stroke: "#34d399", "stroke-width": 2.2 }, svg);
+    S("text", { x: X(mean), y: 345, fill: "#34d399", "font-size": 12, "text-anchor": "middle", "font-weight": 700 }, svg).textContent = `x̄ = ${fmt(mean, 2)}`;
+    o.innerHTML = `<div class="note">Cỡ mẫu <i>n</i> = ${n} · Giá trị đại diện: ${bins.map(b => fmt(b.c, 2)).join("; ")}</div>
+    <div class="stgrid">
+      <div><small>Số trung bình ${OV("<i>x</i>")}</small><b>${fmt(mean, 4)}</b></div>
+      <div><small>Khoảng biến thiên <i>R</i></small><b>${fmt(R, 4)}</b></div>
+      <div><small><i>Q</i><sub>1</sub>; <i>Q</i><sub>2</sub>; <i>Q</i><sub>3</sub></small><b>${fmt(Q1, 3)}; ${fmt(Q2, 3)}; ${fmt(Q3, 3)}</b></div>
+      <div><small>Khoảng tứ phân vị Δ<sub><i>Q</i></sub></small><b>${fmt(dQ, 4)}</b></div>
+      <div><small>Phương sai <i>s</i>²</small><b>${fmt(v2, 4)}</b></div>
+      <div><small>Độ lệch chuẩn <i>s</i></small><b>${fmt(sd, 4)}</b></div>
+    </div>`;
+  }
+  draw();
+};
+
+// ===================== HÌNH MINH HOẠ CHO PHẦN TÓM TẮT =====================
+const FC = { b: "#5cb3ff", c: "#26d0f0", y: "#fbbf24", r: "#f43f5e", g: "#34d399", p: "#a78bfa", w: "#e8f0fb", m: "#8fa3bf", k: "#1d2e4a" };
+const n1 = v => (+v).toFixed(1);
+const ln = (x1, y1, x2, y2, c = FC.w, w = 2, d = "") => `<line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" stroke="${c}" stroke-width="${w}"${d ? ` stroke-dasharray="${d}"` : ""} stroke-linecap="round"/>`;
+const ar = (x1, y1, x2, y2, c = FC.b, w = 2.5, d = "", h = 11) => { const a = Math.atan2(y2 - y1, x2 - x1); return ln(x1, y1, x2 - h * .7 * Math.cos(a), y2 - h * .7 * Math.sin(a), c, w, d) + `<polygon points="${n1(x2)},${n1(y2)} ${n1(x2 - h * Math.cos(a - .4))},${n1(y2 - h * Math.sin(a - .4))} ${n1(x2 - h * Math.cos(a + .4))},${n1(y2 - h * Math.sin(a + .4))}" fill="${c}"/>`; };
+const tx = (x, y, s, c = FC.w, o = {}) => `<text x="${n1(x)}" y="${n1(y)}" fill="${c}" font-size="${o.s || (o.i ? 16 : 13)}" text-anchor="${o.a || "middle"}" font-family="${o.i ? "Times New Roman,serif" : "Segoe UI,Roboto,Arial,sans-serif"}" font-style="${o.i ? "italic" : "normal"}" font-weight="${o.b ? 700 : 400}" paint-order="stroke" stroke="#07101d" stroke-width="3">${s}</text>`;
+const dt = (x, y, c = FC.w, r = 4.5) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${r}" fill="${c}"/>`;
+const pa = (d, c = FC.w, w = 2.5, fill = "none", dash = "") => `<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${fill}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+const fig = (w, h, body, cap) => `<figure class="fg" style="max-width:${w + 30}px"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${cap.replace(/<[^>]+>/g, "")}">${body}</svg><figcaption>${cap}</figcaption></figure>`;
+const frow = (...f) => `<div class="figrow">${f.join("")}</div>`;
+function axes(ox, oy, w, h, u) {
+  let s = "";
+  for (let x = ox % u; x <= w; x += u) s += ln(x, 0, x, h, FC.k, 1);
+  for (let y = oy % u; y <= h; y += u) s += ln(0, y, w, y, FC.k, 1);
+  s += ar(4, oy, w - 4, oy, FC.m, 1.5, "", 8) + ar(ox, h - 4, ox, 4, FC.m, 1.5, "", 8);
+  return s + tx(w - 10, oy - 7, "x", FC.m, { i: 1 }) + tx(ox + 10, 14, "y", FC.m, { i: 1 }) + tx(ox - 9, oy + 15, "O", FC.m, { i: 1, s: 14 });
+}
+function addFig(id, before, html) { const s = LES[id].sum; const i = before ? s.indexOf(before) : -1; LES[id].sum = i < 0 ? s + html : s.slice(0, i) + html + s.slice(i); }
+
+// Hình Bài 1: Đồ thị hàm bậc ba với CĐ, CT
+addFig(1, null, frow(fig(420, 230, (() => {
+  const ox = 180, oy = 150, u = 32, X = x => ox + x * u, Y = y => oy - y * u;
+  let d = "";
+  for (let i = 0; i <= 120; i++) { const x = -2.2 + i * 0.038, y = x * x * x - 3 * x + 2; d += `${i ? "L" : "M"}${n1(X(x))},${n1(Y(y))}`; }
+  return axes(ox, oy, 420, 230, u) + pa(d, FC.b, 2.8) +
+    dt(X(-1), Y(4), FC.g, 5.5) + tx(X(-1) - 10, Y(4) - 10, "CĐ(−1; 4)", FC.g, { b: 1, a: "end" }) +
+    dt(X(1), Y(0), FC.y, 5.5) + tx(X(1) + 10, Y(0) + 18, "CT(1; 0)", FC.y, { b: 1, a: "start" }) +
+    tx(70, 35, "f'(x) > 0: đồng biến", FC.g, { s: 12, b: 1 }) + tx(295, 65, "f'(x) < 0: nghịch biến", FC.r, { s: 12, b: 1 });
+})(), "Đồ thị <i>y</i> = <i>x</i>³ − 3<i>x</i> + 2: <i>f</i>'(<i>x</i>) đổi dấu từ + sang − tại cực đại và từ − sang + tại cực tiểu")));
+
+// Hình Bài 3: Tiệm cận đứng và tiệm cận xiên
+addFig(3, null, frow(fig(420, 240, (() => {
+  const ox = 170, oy = 140, u = 28, X = x => ox + x * u, Y = y => oy - y * u;
+  let d1 = "", d2 = "";
+  for (let i = 0; i <= 80; i++) { const x = -3.8 + i * 0.058, y = x - 1 + 1 / (x - 1); d1 += `${i ? "L" : "M"}${n1(X(x))},${n1(Y(y))}`; }
+  for (let i = 0; i <= 80; i++) { const x = 1.15 + i * 0.055, y = x - 1 + 1 / (x - 1); d2 += `${i ? "L" : "M"}${n1(X(x))},${n1(Y(y))}`; }
+  return axes(ox, oy, 420, 240, u) + pa(d1, FC.b, 2.6) + pa(d2, FC.b, 2.6) +
+    ln(X(1), 5, X(1), 235, FC.r, 2, "6 5") + tx(X(1) + 8, 22, "TCĐ: x = 1", FC.r, { b: 1, a: "start", s: 12 }) +
+    ln(X(-3.5), Y(-4.5), X(5.5), Y(4.5), FC.y, 2, "6 5") + tx(X(3.8), Y(3.8) - 10, "TCX: y = x − 1", FC.y, { b: 1, s: 12 }) +
+    dt(X(1), Y(0), FC.g, 5) + tx(X(1) + 12, Y(0) + 16, "I(1; 0)", FC.g, { b: 1, a: "start" });
+})(), "Đồ thị <i>y</i> = (<i>x</i>² − 2<i>x</i> + 2)/(<i>x</i> − 1) có tiệm cận đứng <i>x</i> = 1 và tiệm cận xiên <i>y</i> = <i>x</i> − 1")));
+
+// Hình Bài 6: Quy tắc hình hộp
+addFig(6, "<h3>2.", frow(fig(360, 230, (() => {
+  const A = [110, 175], B = [55, 210], C = [225, 210], D = [280, 175], A1 = [110, 55], B1 = [55, 90], C1 = [225, 90], D1 = [280, 55];
+  return ln(...B, ...C, FC.m, 1.5) + ln(...C, ...D, FC.m, 1.5) + ln(...C, ...C1, FC.m, 1.5) + ln(...B, ...B1, FC.m, 1.5) + ln(...D, ...D1, FC.m, 1.5) +
+    ln(...A1, ...B1, FC.m, 1.5) + ln(...B1, ...C1, FC.m, 1.5) + ln(...C1, ...D1, FC.m, 1.5) + ln(...D1, ...A1, FC.m, 1.5) +
+    ar(...A, ...B, FC.b, 3) + ar(...A, ...D, FC.c, 3) + ar(...A, ...A1, FC.p, 3) + ar(...A, ...C1, FC.y, 3.5) +
+    tx(A[0] - 12, A[1] + 4, "A", FC.w, { i: 1, b: 1 }) + tx(B[0] - 12, B[1] + 12, "B", FC.b, { i: 1, b: 1 }) + tx(C[0] + 10, C[1] + 12, "C", FC.w, { i: 1, b: 1 }) + tx(D[0] + 12, D[1] + 4, "D", FC.c, { i: 1, b: 1 }) +
+    tx(A1[0] - 14, A1[1] - 4, "A'", FC.p, { i: 1, b: 1 }) + tx(C1[0] + 12, C1[1] - 4, "C'", FC.y, { i: 1, b: 1 }) +
+    tx(210, 32, "AB + AD + AA' = AC'", FC.y, { b: 1, s: 13 });
+})(), "Quy tắc hình hộp: tổng ba vectơ xuất phát từ cùng một đỉnh bằng vectơ đường chéo")));
+
+// Hình Bài 7: Hệ trục Oxyz
+addFig(7, "<h3>2.", frow(fig(360, 230, (() => {
+  const O = [145, 145], X = [65, 200], Y = [310, 145], Z = [145, 25], M = [235, 95], H = [235, 195];
+  return ar(...O, ...X, FC.m, 1.8) + ar(...O, ...Y, FC.m, 1.8) + ar(...O, ...Z, FC.m, 1.8) +
+    ar(...O, 118, 164, FC.r, 3.5) + ar(...O, 195, 145, FC.g, 3.5) + ar(...O, 145, 105, FC.b, 3.5) +
+    ln(...M, ...H, FC.m, 1.3, "5 4") + ln(...O, ...H, FC.m, 1.3, "5 4") + ar(...O, ...M, FC.y, 3) + dt(...M, FC.y, 5) +
+    tx(X[0] - 10, X[1] + 10, "x", FC.m, { i: 1 }) + tx(Y[0] + 10, Y[1] + 4, "y", FC.m, { i: 1 }) + tx(Z[0] + 10, Z[1] + 6, "z", FC.m, { i: 1 }) +
+    tx(O[0] - 12, O[1] - 4, "O", FC.w, { i: 1 }) + tx(112, 152, "i", FC.r, { i: 1, b: 1 }) + tx(188, 162, "j", FC.g, { i: 1, b: 1 }) + tx(133, 108, "k", FC.b, { i: 1, b: 1 }) +
+    tx(M[0] + 12, M[1] - 6, "M(x; y; z)", FC.y, { b: 1, a: "start" });
+})(), "Hệ trục toạ độ <i>Oxyz</i>: " + V("<i>OM</i>") + " = <i>x</i>" + V("<i>i</i>") + " + <i>y</i>" + V("<i>j</i>") + " + <i>z</i>" + V("<i>k</i>"))));
+
+// ===================== ỨNG DỤNG =====================
+const CH = [
+  { n: "I", t: "Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số", ls: [1, 2, 3, 4, 5] },
+  { n: "II", t: "Vectơ và hệ trục toạ độ trong không gian", ls: [6, 7, 8] },
+  { n: "III", t: "Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm", ls: [9, 10] }
+];
+const LVN = { 1: "Nhận biết", 2: "Thông hiểu", 3: "Vận dụng", 4: "Vận dụng cao" };
+const $ = id => document.getElementById(id);
+const main = $("main"), side = $("side");
+let examTimer = null;
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const stopTimer = () => { if (examTimer) { clearInterval(examTimer); examTimer = null; } };
+
+function buildNav() {
+  let h = `<button class="navbtn" data-go="home">🏠 Trang chủ</button>`;
+  CH.forEach(c => { h += `<div class="chap">Chương ${c.n}. ${c.t}</div>`; c.ls.forEach(id => { h += `<button class="navbtn" data-go="L${id}">Bài ${id}. ${LES[id].t}</button>`; }); });
+  h += `<button class="navbtn exam" data-go="exam">📝 Đề ôn tập – tự chấm điểm</button>`;
+  side.innerHTML = h;
+  side.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { go(b.dataset.go); side.classList.remove("open"); });
+}
+function markNav(key) { side.querySelectorAll("[data-go]").forEach(b => b.classList.toggle("on", b.dataset.go === key)); }
+function go(key, tab, preset) {
+  stopTimer();
+  if (key === "home") showHome(); else if (key === "exam") showExam(); else showLesson(+key.slice(1), tab || "sum", preset);
+  markNav(key); window.scrollTo(0, 0);
+}
+$("menuBtn").onclick = () => side.classList.toggle("open");
+
+function showHome() {
+  main.innerHTML = `<div class="hero"><h2>Học Toán 12 – Tập một</h2>
+  <p>Tóm tắt kiến thức 10 bài học theo SGK <i>Kết nối tri thức với cuộc sống</i>; mỗi bài có ví dụ giải chi tiết, bài tập rèn luyện 4 mức độ (Nhận biết – Thông hiểu – Vận dụng – Vận dụng cao) và mô phỏng tương tác. Phần <b>Đề ôn tập</b> cho phép chọn từng bài hoặc nhiều bài theo cấu trúc thi tốt nghiệp THPT mới (Trắc nghiệm nhiều lựa chọn, Đúng/Sai 4 ý, Trả lời ngắn) và tự động chấm điểm.</p>
+  <div class="btns"><button data-go="L1">Bắt đầu từ Bài 1</button><button class="secondary" data-go="exam">📝 Làm đề ôn tập</button></div></div>
+  <div class="chgrid">${CH.map(c => `<div class="chcard"><h3>Chương ${c.n}. ${c.t}</h3>${c.ls.map(id => `<button data-go="L${id}">Bài ${id}. ${LES[id].t}</button>`).join("")}</div>`).join("")}</div>`;
+  main.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+}
+
+function showLesson(id, tab, preset) {
+  const L = LES[id], c = CH.find(x => x.ls.includes(id));
+  const tabs = [["sum", "📘 Tóm tắt kiến thức"], ["ex", "✏️ Ví dụ minh hoạ"], ["pr", "🎯 Bài tập rèn luyện"], ["sim", "🧪 Mô phỏng"]];
+  main.innerHTML = `<div class="crumb">Chương ${c.n}. ${c.t}</div><h2 class="lt"><span class="badge">Bài ${id}</span>${L.t}</h2>
+  <div class="tabs" role="tablist">${tabs.map(([k, v]) => `<button data-t="${k}" role="tab">${v}</button>`).join("")}</div><section id="tb"></section>
+  <div class="btns" style="justify-content:space-between;margin-top:18px">${id > 1 ? `<button class="secondary" data-go="L${id - 1}">← Bài ${id - 1}</button>` : "<span></span>"}${id < 10 ? `<button class="secondary" data-go="L${id + 1}">Bài ${id + 1} →</button>` : `<button class="secondary" data-go="exam">Làm đề ôn tập →</button>`}</div>`;
+  main.querySelectorAll(".tabs button").forEach(b => b.onclick = () => renderTab(b.dataset.t));
+  main.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+  function renderTab(t, pre) {
+    main.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+    const tb = $("tb");
+    if (t === "sum") tb.innerHTML = `<div class="card sum scrollx">${L.sum}</div>`;
+    if (t === "ex") {
+      tb.innerHTML = L.ex.map((e, i) => `<div class="card ex"><h4>Ví dụ ${i + 1}</h4><div class="q">${e.q}</div>${e.fig || ""}
+      <div class="btns"><button class="secondary sm" data-sol="${i}">👁 Xem lời giải</button>${e.sim ? `<button class="sm" data-sim="${i}">🧪 Xem mô phỏng</button>` : ""}</div>
+      <div class="sol hidden" id="es${i}"><b>Lời giải.</b><br>${e.s}</div></div>`).join("");
+      tb.querySelectorAll("[data-sol]").forEach(b => b.onclick = () => { const s = $("es" + b.dataset.sol); s.classList.toggle("hidden"); b.textContent = s.classList.contains("hidden") ? "👁 Xem lời giải" : "🙈 Ẩn lời giải"; });
+      tb.querySelectorAll("[data-sim]").forEach(b => b.onclick = () => { renderTab("sim", L.ex[+b.dataset.sim].sim); window.scrollTo(0, 0); });
+    }
+    if (t === "pr") {
+      tb.innerHTML = `<div class="chips"><button data-lv="0" class="on">Tất cả (${L.pr.length})</button>${[1, 2, 3, 4].map(l => `<button data-lv="${l}">${LVN[l]} (${L.pr.filter(p => p.lv === l).length})</button>`).join("")}</div>
+      <div id="prl">${L.pr.map((p, i) => `<div class="card ex" data-l="${p.lv}"><h4><span class="lv lv${p.lv}">${LVN[p.lv]}</span>Bài ${i + 1}</h4><div class="q">${p.q}</div>
+      <div class="btns"><button class="secondary sm" data-sol="${i}">👁 Xem hướng dẫn giải</button>${p.sim ? `<button class="sm" data-sim="${i}">🧪 Mô phỏng</button>` : ""}</div><div class="sol hidden" id="ps${i}">${p.s}</div></div>`).join("")}</div>`;
+      tb.querySelectorAll("[data-lv]").forEach(b => b.onclick = () => { tb.querySelectorAll("[data-lv]").forEach(x => x.classList.toggle("on", x === b)); tb.querySelectorAll("#prl > .card").forEach(c => c.classList.toggle("hidden", b.dataset.lv !== "0" && c.dataset.l !== b.dataset.lv)); });
+      tb.querySelectorAll("[data-sol]").forEach(b => b.onclick = () => { const s = $("ps" + b.dataset.sol); s.classList.toggle("hidden"); b.textContent = s.classList.contains("hidden") ? "👁 Xem hướng dẫn giải" : "🙈 Ẩn"; });
+      tb.querySelectorAll("[data-sim]").forEach(b => b.onclick = () => { renderTab("sim", L.pr[+b.dataset.sim].sim); window.scrollTo(0, 0); });
+    }
+    if (t === "sim") {
+      tb.innerHTML = `<div id="simHost"></div>`;
+      const opt = Object.assign({}, L.sim.opt || {}, pre || {});
+      SIMS[L.sim.type]($("simHost"), opt);
+    }
+  }
+  renderTab(tab, preset);
+}
+
+// ===================== ĐỀ ÔN TẬP =====================
+function showExam() {
+  const pool = id => LES[id].bank;
+  main.innerHTML = `<h2 class="lt"><span class="badge">📝</span>Đề ôn tập – tự chấm điểm</h2>
+  <div class="card exsel"><h4>1. Chọn kiến thức (một hoặc nhiều bài)</h4>
+  ${CH.map((c, ci) => `<fieldset><legend><label><input type="checkbox" data-ch="${ci}"> Chương ${c.n}. ${c.t}</label></legend>${c.ls.map(id => `<label><input type="checkbox" class="lsel" value="${id}" data-chof="${ci}"> Bài ${id}. ${LES[id].t} <span class="note">(${pool(id).mc.length} TN · ${pool(id).tf.length} Đ/S · ${pool(id).sa.length} TLN)</span></label>`).join("")}</fieldset>`).join("")}
+  <div class="btns"><button class="secondary sm" id="selAll">Chọn tất cả</button><button class="secondary sm" id="selNone">Bỏ chọn</button></div>
+  <h4>2. Cấu trúc đề</h4>
+  <div class="cnt"><label>Phần I – Trắc nghiệm: <input type="number" id="nMC" min="0" value="12"> câu</label>
+  <label>Phần II – Đúng/Sai: <input type="number" id="nTF" min="0" value="4"> câu</label>
+  <label>Phần III – Trả lời ngắn: <input type="number" id="nSA" min="0" value="6"> câu</label>
+  <label>Thời gian: <select id="tLim"><option value="0">Không giới hạn</option><option value="15">15 phút</option><option value="45" selected>45 phút</option><option value="90">90 phút</option></select></label></div>
+  <p class="note">Thang điểm theo cấu trúc đề tốt nghiệp THPT từ 2025: Phần I mỗi câu 0,25 điểm; Phần II mỗi câu tối đa 1 điểm (đúng 1 ý: 0,1; 2 ý: 0,25; 3 ý: 0,5; 4 ý: 1); Phần III mỗi câu 0,5 điểm. Tổng điểm quy về thang 10. Nếu số câu yêu cầu vượt quá ngân hàng của các bài đã chọn, đề lấy tối đa số câu hiện có.</p>
+  <div id="exMsg" class="badc"></div>
+  <div class="btns"><button id="mk">🎲 Tạo đề</button></div></div><div id="paper"></div>`;
+  const lsel = [...main.querySelectorAll(".lsel")];
+  main.querySelectorAll("[data-ch]").forEach(cb => cb.onchange = () => lsel.filter(x => x.dataset.chof === cb.dataset.ch).forEach(x => x.checked = cb.checked));
+  lsel.forEach(x => x.onchange = () => { const ci = x.dataset.chof, grp = lsel.filter(y => y.dataset.chof === ci); main.querySelector(`[data-ch="${ci}"]`).checked = grp.every(y => y.checked); });
+  $("selAll").onclick = () => { lsel.forEach(x => x.checked = true); main.querySelectorAll("[data-ch]").forEach(x => x.checked = true); };
+  $("selNone").onclick = () => { lsel.forEach(x => x.checked = false); main.querySelectorAll("[data-ch]").forEach(x => x.checked = false); };
+  $("mk").onclick = () => {
+    const ids = lsel.filter(x => x.checked).map(x => +x.value);
+    if (!ids.length) { $("exMsg").textContent = "Hãy chọn ít nhất một bài."; return; }
+    $("exMsg").textContent = "";
+    const take = (k, n) => { const all = shuffle(ids.flatMap(id => pool(id)[k].map(q => ({ ...q, src: id })))); return all.slice(0, Math.max(0, Math.min(n, all.length))); };
+    const nv = id => Math.max(0, parseInt($(id).value, 10) || 0);
+    const exam = { mc: take("mc", nv("nMC")).map(q => { const ord = shuffle([0, 1, 2, 3]); return { ...q, ord }; }), tf: take("tf", nv("nTF")), sa: take("sa", nv("nSA")), ids, lim: +$("tLim").value };
+    if (!exam.mc.length && !exam.tf.length && !exam.sa.length) { $("exMsg").textContent = "Đề chưa có câu nào — hãy tăng số câu."; return; }
+    renderPaper(exam);
+  };
+}
+function renderPaper(ex) {
+  stopTimer();
+  const paper = $("paper"), L = "ABCD";
+  const ans = { mc: ex.mc.map(() => null), tf: ex.tf.map(() => [null, null, null, null]), sa: ex.sa.map(() => "") };
+  let done = false, t0 = Date.now();
+  let h = `<div class="card"><b>Đề ôn tập</b> · Bài ${ex.ids.join(", ")} · ${ex.mc.length} TN, ${ex.tf.length} Đ/S, ${ex.sa.length} TLN · <span class="timer" id="tmr"></span><div id="result"></div></div>`;
+  if (ex.mc.length) { h += `<div class="part">PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn</div>`; ex.mc.forEach((q, i) => { h += `<div class="qcard" id="mc${i}"><span class="src">Bài ${q.src}</span><span class="qh">Câu ${i + 1}.</span> ${q.q}<div class="opts">${q.ord.map((o, j) => `<label class="opt" data-i="${i}" data-o="${o}"><input type="radio" name="mc${i}" value="${o}"><b>${L[j]}.</b> <span>${q.o[o]}</span></label>`).join("")}</div><div class="expl hidden"></div></div>`; }); }
+  if (ex.tf.length) { h += `<div class="part">PHẦN II. Câu trắc nghiệm đúng sai</div>`; ex.tf.forEach((q, i) => { h += `<div class="qcard" id="tf${i}"><span class="src">Bài ${q.src}</span><span class="qh">Câu ${i + 1}.</span> ${q.q}${q.s.map((s, j) => `<div class="tfrow" id="tf${i}_${j}"><b>${"abcd"[j]})</b><span>${s[0]}</span><span class="tfb"><button data-i="${i}" data-j="${j}" data-v="1">Đúng</button><button data-i="${i}" data-j="${j}" data-v="0">Sai</button></span></div>`).join("")}<div class="expl hidden"></div></div>`; }); }
+  if (ex.sa.length) { h += `<div class="part">PHẦN III. Câu trắc nghiệm trả lời ngắn</div>`; ex.sa.forEach((q, i) => { h += `<div class="qcard" id="sa${i}"><span class="src">Bài ${q.src}</span><span class="qh">Câu ${i + 1}.</span> ${q.q}<div style="margin-top:8px">Đáp số: <input id="sai${i}" size="10" inputmode="decimal" aria-label="Đáp số câu ${i + 1}"> <span class="note">(dùng dấu phẩy cho số thập phân, ví dụ 7,5)</span></div><div class="expl hidden"></div></div>`; }); }
+  h += `<div class="sticky"><button id="submit">✅ Nộp bài</button><button class="secondary" id="again">🎲 Làm đề khác</button><span class="note" id="prog"></span></div>`;
+  paper.innerHTML = h;
+  paper.scrollIntoView({ behavior: "smooth" });
+  const prog = () => { const n = ans.mc.filter(v => v != null).length + ans.tf.filter(r => r.every(v => v != null)).length + ans.sa.filter(v => v.trim()).length; $("prog").textContent = `Đã làm ${n}/${ex.mc.length + ex.tf.length + ex.sa.length} câu`; };
+  paper.querySelectorAll(".opt input").forEach(r => r.onchange = () => { if (done) return; const lab = r.closest(".opt"), i = +lab.dataset.i; ans.mc[i] = +r.value; paper.querySelectorAll(`#mc${i} .opt`).forEach(o => o.classList.toggle("sel", o === lab)); prog(); });
+  paper.querySelectorAll(".tfb button").forEach(b => b.onclick = () => { if (done) return; const i = +b.dataset.i, j = +b.dataset.j; ans.tf[i][j] = b.dataset.v === "1"; b.parentNode.querySelectorAll("button").forEach(x => x.classList.toggle("sel", x === b)); prog(); });
+  ex.sa.forEach((q, i) => $("sai" + i).oninput = e => { ans.sa[i] = e.target.value; prog(); });
+  $("again").onclick = () => $("mk").click();
+  $("submit").onclick = () => grade();
+  prog();
+  const tick = () => { const s = Math.floor((Date.now() - t0) / 1000); if (ex.lim) { const left = ex.lim * 60 - s; $("tmr").textContent = "⏱ Còn " + Math.floor(Math.max(0, left) / 60) + ":" + String(Math.max(0, left) % 60).padStart(2, "0"); if (left <= 0) grade(true); } else $("tmr").textContent = "⏱ " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  tick(); examTimer = setInterval(tick, 1000);
+  function saOk(q, v) { const a = parseNum(q.a), x = parseNum(v); if (Number.isFinite(a) && Number.isFinite(x)) return Math.abs(a - x) <= 1e-9 + Math.abs(a) * 1e-9; return String(v).trim().toLowerCase() === String(q.a).trim().toLowerCase(); }
+  function grade(auto) {
+    if (done) return; done = true; stopTimer();
+    let p1 = 0, p2 = 0, p3 = 0, c1 = 0, c3 = 0;
+    ex.mc.forEach((q, i) => { const ok = ans.mc[i] === q.a; if (ok) { p1 += 0.25; c1++; } paper.querySelectorAll(`#mc${i} .opt`).forEach(o => { const v = +o.dataset.o; if (v === q.a) o.classList.add("right"); else if (v === ans.mc[i]) o.classList.add("wrong"); o.querySelector("input").disabled = true; }); const e = paper.querySelector(`#mc${i} .expl`); e.innerHTML = `${ok ? "<b class='okc'>✔ Đúng</b>" : "<b class='badc'>✘ " + (ans.mc[i] == null ? "Chưa trả lời" : "Sai") + "</b>"} — Đáp án: <b>${L[q.ord.indexOf(q.a)]}</b>. ${q.e || ""}`; e.classList.remove("hidden"); });
+    const tfPts = [0, 0.1, 0.25, 0.5, 1];
+    ex.tf.forEach((q, i) => { let k = 0; q.s.forEach((s, j) => { const ok = ans.tf[i][j] === s[1]; if (ok) k++; $(`tf${i}_${j}`).classList.add(ok ? "right" : "wrong"); $(`tf${i}_${j}`).querySelector(".tfb").insertAdjacentHTML("beforeend", `<span class="mark ${ok ? "okc" : "badc"}">${s[1] ? "Đ" : "S"}</span>`); }); p2 += tfPts[k]; const e = paper.querySelector(`#tf${i} .expl`); e.innerHTML = `Đúng ${k}/4 ý → <b>${fmt(tfPts[k], 2)} điểm</b>. ${q.e || ""}`; e.classList.remove("hidden"); });
+    ex.sa.forEach((q, i) => { const ok = saOk(q, ans.sa[i]); if (ok) { p3 += 0.5; c3++; } $("sai" + i).disabled = true; const e = paper.querySelector(`#sa${i} .expl`); e.innerHTML = `${ok ? "<b class='okc'>✔ Đúng</b>" : "<b class='badc'>✘ " + (ans.sa[i].trim() ? "Sai" : "Chưa trả lời") + "</b>"} — Đáp số: <b>${q.a.replace("-", "−")}</b>. ${q.e || ""}`; e.classList.remove("hidden"); });
+    const max = ex.mc.length * 0.25 + ex.tf.length * 1 + ex.sa.length * 0.5, raw = p1 + p2 + p3, s10 = max ? raw / max * 10 : 0;
+    const cmt = s10 >= 9 ? "Xuất sắc! 🌟" : s10 >= 8 ? "Rất tốt! 👍" : s10 >= 6.5 ? "Khá — xem lại các câu sai nhé." : s10 >= 5 ? "Đạt — cần ôn thêm phần lí thuyết." : "Cần ôn tập lại các bài đã chọn.";
+    $("result").innerHTML = `${auto ? `<p class="hlc">Hết giờ — bài đã được nộp tự động.</p>` : ""}<div class="score">
+      <div><small>Phần I</small><b>${fmt(p1, 2)}</b><small>${c1}/${ex.mc.length} câu đúng</small></div>
+      <div><small>Phần II</small><b>${fmt(p2, 2)}</b><small>tối đa ${ex.tf.length}</small></div>
+      <div><small>Phần III</small><b>${fmt(p3, 2)}</b><small>${c3}/${ex.sa.length} câu đúng</small></div>
+      <div class="tot"><small>Tổng (thang 10)</small><b>${fmt(s10, 2)}</b><small>${fmt(raw, 2)}/${fmt(max, 2)} điểm thô</small></div></div><p style="margin-top:8px">${cmt}</p>`;
+    $("submit").disabled = true; $("submit").textContent = "Đã nộp";
+    $("result").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
+buildNav();
+go("home");
+
+})();
+</script>
+</body>
+</html>
